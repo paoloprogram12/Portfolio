@@ -11,6 +11,9 @@ app.use(express_1.default.static(path_1.default.join(__dirname, '../public')));
 app.get('/', (_req, res) => {
     res.sendFile(path_1.default.join(__dirname, '../public/index.html'));
 });
+app.get('/standard', (_req, res) => {
+    res.send('Coming soon.');
+});
 app.listen(PORT, () => {
     console.log(`Portfolio running at http://localhost:${PORT}`);
 });

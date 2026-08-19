@@ -616,11 +616,18 @@ html, body {
   justify-content: center;
   margin: 0 auto 4%;
   box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  overflow: hidden;
 }
 
 .pv-cover svg {
   width: 38%;
   height: 38%;
+}
+
+.pv-cover-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .pv-info-row {
@@ -706,11 +713,18 @@ html, body {
   justify-content: center;
   flex-shrink: 0;
   color: rgba(30,24,16,0.30);
+  overflow: hidden;
 }
 
 .pv-track-img svg {
   width: 50%;
   height: 50%;
+}
+
+.pv-track-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .pv-track-num {
@@ -745,6 +759,19 @@ html, body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ============================================================
+   TRACK DETAIL VIEW (education entry detail)
+============================================================ */
+.track-detail-view {
+  z-index: 7;
+}
+
+.td-desc {
+  font-size: clamp(10px, 1.2vw, 14px);
+  line-height: 1.7;
+  color: rgba(30,24,16,0.65);
 }
 
 /* ── WAVEFORM ───────────────────────────────────────────────── */
