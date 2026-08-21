@@ -497,13 +497,13 @@
                   <svg class="playlist-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
                 </div>
 
-                <div class="playlist-item">
+                <div class="playlist-item" id="openInterests">
                   <div class="playlist-cover" style="background: #f39c12;">
                     <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
                   </div>
                   <div class="playlist-info">
                     <span class="playlist-name">Interests</span>
-                    <span class="playlist-count">6 tracks</span>
+                    <span class="playlist-count">2 tracks</span>
                   </div>
                   <svg class="playlist-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
                 </div>
@@ -640,6 +640,135 @@
                       <div class="td-section">
                         <h3 class="td-label">GPA</h3>
                         <p class="td-desc">4.04</p>
+                      </div>
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- INTERESTS PLAYLIST VIEW -->
+            <div class="playlist-view" id="interestsView">
+              <div class="pv-topbar">
+                <button class="pv-back-btn" id="interestsBack">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>
+                </button>
+                <span class="pv-topbar-title">Playlist</span>
+                <div></div>
+              </div>
+              <div class="pv-fixed">
+                <div class="pv-cover" style="background: #f39c12;">
+                  <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
+                </div>
+                <div class="pv-info-row">
+                  <div class="pv-info">
+                    <h2 class="pv-title">Interests</h2>
+                    <p class="pv-subtitle">2 tracks</p>
+                  </div>
+                  <div class="pv-controls">
+                    <button class="pv-play-btn" id="interestsPlayBtn" aria-label="Play Interests">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="pv-scroll">
+                <div class="pv-tracks">
+                  <div class="pv-track"
+                       data-name="Career Interests"
+                       data-status="Software · Product · Business">
+                    <div class="pv-track-img" style="background: #34495e; color: rgba(255,255,255,0.85);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">Career Interests</span>
+                      <span class="pv-track-sub">Software · Product · Business</span>
+                    </div>
+                    <div class="pv-track-num">1</div>
+                    <template>
+                      <p class="td-degree">I'm interested in opportunities that combine technology, problem-solving, product development, and collaboration.</p>
+                      <div class="td-section">
+                        <h3 class="td-label">Software &amp; Engineering</h3>
+                        <ul class="td-list">
+                          <li>Software Engineering</li>
+                          <li>Full-Stack Development</li>
+                          <li>AI Engineering</li>
+                          <li>Machine Learning</li>
+                          <li>Applied AI</li>
+                          <li>Data / AI Applications</li>
+                        </ul>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Product &amp; Project</h3>
+                        <ul class="td-list">
+                          <li>Product Management</li>
+                          <li>Technical Product Management</li>
+                          <li>Technical Project Management</li>
+                          <li>Project Coordination</li>
+                          <li>Product Operations</li>
+                          <li>Technical Program Management</li>
+                        </ul>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Business &amp; Technology</h3>
+                        <ul class="td-list">
+                          <li>Technology Consulting</li>
+                          <li>Business Operations</li>
+                          <li>Technical Operations</li>
+                          <li>Digital Transformation</li>
+                          <li>Startup / Entrepreneurship</li>
+                          <li>Technology Strategy</li>
+                        </ul>
+                      </div>
+                    </template>
+                  </div>
+                  <div class="pv-track"
+                       data-name="Personal Interests"
+                       data-status="Music · Fitness · Sports · Travel">
+                    <div class="pv-track-img" style="background: #e74c3c; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">Personal Interests</span>
+                      <span class="pv-track-sub">Music · Fitness · Sports · Travel</span>
+                    </div>
+                    <div class="pv-track-num">2</div>
+                    <template>
+                      <p class="td-degree">Outside of school and technology, my interests include:</p>
+                      <div class="td-section">
+                        <h3 class="td-label">Music</h3>
+                        <p class="td-desc">I listen to a wide range of music, including R&amp;B, hip-hop, EDM, Latin music, jazz, and other genres.</p>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Piano</h3>
+                        <p class="td-desc">I play piano and enjoy learning music outside of academics and software development.</p>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Fitness</h3>
+                        <p class="td-desc">Working out is one of my regular hobbies and an important part of my lifestyle.</p>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Reading &amp; Journaling</h3>
+                        <p class="td-desc">I enjoy reading and journaling, using both to learn and reflect.</p>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Sports</h3>
+                        <p class="td-desc">I enjoy both playing and watching sports. I especially follow basketball and football, and my favorite teams are the Los Angeles Lakers and the Los Angeles Rams. I also enjoy playing golf.</p>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Marvel &amp; Movies</h3>
+                        <p class="td-desc">I enjoy Marvel, including Marvel movies and characters, and I like watching movies in general. I appreciate exploring different genres, stories, and cinematic universes.</p>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Travel</h3>
+                        <p class="td-desc">I enjoy traveling and experiencing different cultures. Countries I have visited include:</p>
+                        <ul class="td-list">
+                          <li>Japan</li>
+                          <li>South Korea</li>
+                          <li>Italy</li>
+                          <li>Canada</li>
+                          <li>Mexico</li>
+                        </ul>
                       </div>
                     </template>
                   </div>

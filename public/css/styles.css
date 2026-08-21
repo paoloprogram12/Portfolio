@@ -597,7 +597,7 @@ html, body {
   min-height: 0;
   overflow-y: auto;
   overflow-anchor: none;
-  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
   touch-action: pan-y;
   padding: 0% 5% 35%;
   scrollbar-width: thin;
@@ -865,7 +865,7 @@ html, body {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: linear-gradient(to bottom, rgba(245,240,232,0) 0px, #F5F0E8 28px, #F5F0E8 100%);
+  background: #F5F0E8;
   padding: 2% 5% 7%;
   display: flex;
   flex-direction: column;
