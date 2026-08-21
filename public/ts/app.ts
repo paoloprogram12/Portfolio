@@ -30,12 +30,18 @@ class LandingScene {
     const eduBack = document.getElementById('educationBack');
     const eduPlayBtn = document.getElementById('eduPlayBtn');
 
+    const connectCard = document.getElementById('openConnect');
+    const connectView = document.getElementById('connectView');
+    const connectBack = document.getElementById('connectBack');
+    const connectPlayBtn = document.getElementById('connectPlayBtn');
+
     const trackView   = document.getElementById('trackDetailView');
     const trackBack   = document.getElementById('trackDetailBack');
+    const trackTopbarTitle = document.getElementById('trackDetailTopbarTitle');
     const trackName   = document.getElementById('trackDetailName');
     const trackMeta   = document.getElementById('trackDetailMeta');
     const trackBody   = document.getElementById('trackDetailBody');
-    const trackLogo   = document.getElementById('trackDetailLogo') as HTMLImageElement | null;
+    const trackCover  = document.getElementById('trackDetailCover');
     const trackScroll = document.getElementById('trackDetailScroll');
     const trackHero   = document.getElementById('trackDetailHero');
     const trackPlayBtn  = document.getElementById('trackPlayBtn');
@@ -72,10 +78,23 @@ class LandingScene {
       if (eduView) hideView(eduView);
     });
 
-    // Individual education entries open an in-phone "now playing" detail view.
-    const tracks = Array.from(document.querySelectorAll<HTMLElement>('.pv-track[data-name]'));
+    connectCard?.addEventListener('click', () => {
+      if (connectView) showView(connectView);
+    });
+
+    connectBack?.addEventListener('click', () => {
+      if (connectView) hideView(connectView);
+    });
+
+    // Each playlist's own tracks (education, connect, ...) open a shared
+    // in-phone "now playing" detail view. Next/prev cycle within whichever
+    // playlist the current track came from.
+    let currentTracks: HTMLElement[] = [];
     let currentTrackIndex = 0;
     let isPlaying = false;
+
+    const tracksIn = (container: Element) =>
+      Array.from(container.querySelectorAll<HTMLElement>(':scope > .pv-track[data-name]'));
 
     const playIconPath  = '<path d="M8 5v14l11-7z"/>';
     const pauseIconPath = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
@@ -85,16 +104,21 @@ class LandingScene {
     };
 
     const loadTrack = (index: number) => {
-      currentTrackIndex = ((index % tracks.length) + tracks.length) % tracks.length;
-      const track = tracks[currentTrackIndex];
-      const { name, status, logo } = track.dataset;
+      currentTrackIndex = ((index % currentTracks.length) + currentTracks.length) % currentTracks.length;
+      const track = currentTracks[currentTrackIndex];
+      const { name, status } = track.dataset;
 
       if (trackName) trackName.textContent = name ?? '';
       if (trackMeta) trackMeta.textContent = status ?? '';
-      if (trackLogo && logo) {
-        trackLogo.src = logo;
-        trackLogo.alt = name ? `${name} logo` : '';
+
+      // Mirror whatever's in the track's small thumbnail (raster logo, or
+      // an icon on a gradient) into the big hero cover.
+      const sourceImg = track.querySelector<HTMLElement>('.pv-track-img');
+      if (trackCover && sourceImg) {
+        trackCover.style.cssText = sourceImg.style.cssText;
+        trackCover.innerHTML = sourceImg.innerHTML;
       }
+
       const template = track.querySelector('template');
       if (trackBody && template) {
         trackBody.replaceChildren(template.content.cloneNode(true));
@@ -105,6 +129,17 @@ class LandingScene {
       isPlaying = false;
       updatePlayIcon();
       if (trackScroll) trackScroll.scrollTop = 0;
+    };
+
+    const openPlaylist = (container: Element | null, index: number) => {
+      if (!container) return;
+      currentTracks = tracksIn(container);
+      if (trackTopbarTitle) {
+        const label = container.closest('.playlist-view')?.querySelector('.pv-title')?.textContent;
+        trackTopbarTitle.textContent = label ?? '';
+      }
+      loadTrack(index);
+      if (trackView) showView(trackView);
     };
 
     const startPlayback = () => {
@@ -141,10 +176,9 @@ class LandingScene {
       }, 220);
     };
 
-    tracks.forEach((track, index) => {
-      track.addEventListener('click', () => {
-        loadTrack(index);
-        if (trackView) showView(trackView);
+    document.querySelectorAll<HTMLElement>('.pv-tracks').forEach((container) => {
+      tracksIn(container).forEach((track, index) => {
+        track.addEventListener('click', () => openPlaylist(container, index));
       });
     });
 
@@ -159,10 +193,16 @@ class LandingScene {
       if (trackView) hideView(trackView);
     });
 
-    // The Education playlist's own play button jumps straight into the first track, playing.
+    // Each playlist's own play button jumps straight into its first track, playing.
+    const eduTracksEl = eduView?.querySelector('.pv-tracks') ?? null;
     eduPlayBtn?.addEventListener('click', () => {
-      loadTrack(0);
-      if (trackView) showView(trackView);
+      openPlaylist(eduTracksEl, 0);
+      requestAnimationFrame(() => startPlayback());
+    });
+
+    const connectTracksEl = connectView?.querySelector('.pv-tracks') ?? null;
+    connectPlayBtn?.addEventListener('click', () => {
+      openPlaylist(connectTracksEl, 0);
       requestAnimationFrame(() => startPlayback());
     });
   }

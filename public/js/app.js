@@ -27,12 +27,17 @@
       const eduView = document.getElementById("educationView");
       const eduBack = document.getElementById("educationBack");
       const eduPlayBtn = document.getElementById("eduPlayBtn");
+      const connectCard = document.getElementById("openConnect");
+      const connectView = document.getElementById("connectView");
+      const connectBack = document.getElementById("connectBack");
+      const connectPlayBtn = document.getElementById("connectPlayBtn");
       const trackView = document.getElementById("trackDetailView");
       const trackBack = document.getElementById("trackDetailBack");
+      const trackTopbarTitle = document.getElementById("trackDetailTopbarTitle");
       const trackName = document.getElementById("trackDetailName");
       const trackMeta = document.getElementById("trackDetailMeta");
       const trackBody = document.getElementById("trackDetailBody");
-      const trackLogo = document.getElementById("trackDetailLogo");
+      const trackCover = document.getElementById("trackDetailCover");
       const trackScroll = document.getElementById("trackDetailScroll");
       const trackHero = document.getElementById("trackDetailHero");
       const trackPlayBtn = document.getElementById("trackPlayBtn");
@@ -67,9 +72,18 @@
         if (eduView)
           hideView(eduView);
       });
-      const tracks = Array.from(document.querySelectorAll(".pv-track[data-name]"));
+      connectCard?.addEventListener("click", () => {
+        if (connectView)
+          showView(connectView);
+      });
+      connectBack?.addEventListener("click", () => {
+        if (connectView)
+          hideView(connectView);
+      });
+      let currentTracks = [];
       let currentTrackIndex = 0;
       let isPlaying = false;
+      const tracksIn = (container) => Array.from(container.querySelectorAll(":scope > .pv-track[data-name]"));
       const playIconPath = '<path d="M8 5v14l11-7z"/>';
       const pauseIconPath = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
       const updatePlayIcon = () => {
@@ -77,16 +91,17 @@
           trackPlayIcon.innerHTML = isPlaying ? pauseIconPath : playIconPath;
       };
       const loadTrack = (index) => {
-        currentTrackIndex = (index % tracks.length + tracks.length) % tracks.length;
-        const track = tracks[currentTrackIndex];
-        const { name, status, logo } = track.dataset;
+        currentTrackIndex = (index % currentTracks.length + currentTracks.length) % currentTracks.length;
+        const track = currentTracks[currentTrackIndex];
+        const { name, status } = track.dataset;
         if (trackName)
           trackName.textContent = name ?? "";
         if (trackMeta)
           trackMeta.textContent = status ?? "";
-        if (trackLogo && logo) {
-          trackLogo.src = logo;
-          trackLogo.alt = name ? `${name} logo` : "";
+        const sourceImg = track.querySelector(".pv-track-img");
+        if (trackCover && sourceImg) {
+          trackCover.style.cssText = sourceImg.style.cssText;
+          trackCover.innerHTML = sourceImg.innerHTML;
         }
         const template = track.querySelector("template");
         if (trackBody && template) {
@@ -98,6 +113,18 @@
         updatePlayIcon();
         if (trackScroll)
           trackScroll.scrollTop = 0;
+      };
+      const openPlaylist = (container, index) => {
+        if (!container)
+          return;
+        currentTracks = tracksIn(container);
+        if (trackTopbarTitle) {
+          const label = container.closest(".playlist-view")?.querySelector(".pv-title")?.textContent;
+          trackTopbarTitle.textContent = label ?? "";
+        }
+        loadTrack(index);
+        if (trackView)
+          showView(trackView);
       };
       const startPlayback = () => {
         isPlaying = true;
@@ -131,11 +158,9 @@
           trackContent.classList.remove("td-transitioning");
         }, 220);
       };
-      tracks.forEach((track, index) => {
-        track.addEventListener("click", () => {
-          loadTrack(index);
-          if (trackView)
-            showView(trackView);
+      document.querySelectorAll(".pv-tracks").forEach((container) => {
+        tracksIn(container).forEach((track, index) => {
+          track.addEventListener("click", () => openPlaylist(container, index));
         });
       });
       trackPlayBtn?.addEventListener("click", () => {
@@ -150,10 +175,14 @@
         if (trackView)
           hideView(trackView);
       });
+      const eduTracksEl = eduView?.querySelector(".pv-tracks") ?? null;
       eduPlayBtn?.addEventListener("click", () => {
-        loadTrack(0);
-        if (trackView)
-          showView(trackView);
+        openPlaylist(eduTracksEl, 0);
+        requestAnimationFrame(() => startPlayback());
+      });
+      const connectTracksEl = connectView?.querySelector(".pv-tracks") ?? null;
+      connectPlayBtn?.addEventListener("click", () => {
+        openPlaylist(connectTracksEl, 0);
         requestAnimationFrame(() => startPlayback());
       });
     }
