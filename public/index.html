@@ -541,7 +541,7 @@
                     <p class="pv-subtitle">3 tracks</p>
                   </div>
                   <div class="pv-controls">
-                    <button class="pv-play-btn">
+                    <button class="pv-play-btn" id="eduPlayBtn" aria-label="Play Education">
                       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                     </button>
                   </div>
@@ -551,48 +551,100 @@
                 <div class="pv-tracks">
                   <div class="pv-track"
                        data-name="University of California, Riverside"
-                       data-degree="B.S. in Computer Science with Business Applications"
-                       data-dates="2025 – 2027"
-                       data-desc="Currently pursuing a bachelor's degree that blends a computer science core with business coursework, building on the foundation from Antelope Valley College."
+                       data-status="Expected Graduation: Summer 2027"
                        data-logo="/images/logos/ucr.jpg">
                     <div class="pv-track-img">
                       <img src="/images/logos/ucr.jpg" alt="University of California, Riverside logo" />
                     </div>
                     <div class="pv-track-info">
                       <span class="pv-track-name">University of California, Riverside</span>
-                      <span class="pv-track-sub">B.S. in Computer Science with Business Applications · 2025–2027</span>
+                      <span class="pv-track-sub">B.S. Computer Science with Business Applications · Exp. Summer 2027</span>
                     </div>
                     <div class="pv-track-num">1</div>
+                    <template>
+                      <p class="td-degree">Bachelor of Science — Computer Science with Business Applications</p>
+                      <div class="td-section">
+                        <h3 class="td-label">Relevant Coursework</h3>
+                        <ul class="td-list">
+                          <li>CS 111 — Discrete Structures</li>
+                          <li>CS 141 — Advanced Data Structures and Algorithms</li>
+                          <li>CS 170 — Introduction to Artificial Intelligence</li>
+                          <li>CS 100 — Software Construction</li>
+                          <li>ENGR 180W — Technical Communication</li>
+                          <li>BUS 104 — Decision Analysis &amp; Management Science</li>
+                          <li>BUS 103 — Marketing &amp; Distribution Management</li>
+                        </ul>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Organizations</h3>
+                        <ul class="td-list">
+                          <li>Association for Computing Machinery (ACM)</li>
+                          <li>Katipunan Pilipino Organization</li>
+                          <li>Vietnamese Student Association</li>
+                        </ul>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">GPA</h3>
+                        <p class="td-desc">3.03 as of August 2026</p>
+                      </div>
+                    </template>
                   </div>
                   <div class="pv-track"
                        data-name="Antelope Valley College"
-                       data-degree="A.S. in Computer Science, Mathematics, and Physics"
-                       data-dates="2022 – 2025"
-                       data-desc="Completed associate degrees spanning computer science, mathematics, and physics before transferring to UC Riverside."
+                       data-status="Graduated: June 2025"
                        data-logo="/images/logos/avc.jpg">
                     <div class="pv-track-img">
                       <img src="/images/logos/avc.jpg" alt="Antelope Valley College logo" />
                     </div>
                     <div class="pv-track-info">
                       <span class="pv-track-name">Antelope Valley College</span>
-                      <span class="pv-track-sub">A.S. in Computer Science, Mathematics, and Physics · 2022–2025</span>
+                      <span class="pv-track-sub">A.S. Computer Science, Mathematics, and Physics · Grad. June 2025</span>
                     </div>
                     <div class="pv-track-num">2</div>
+                    <template>
+                      <p class="td-degree">Associate Degrees — Computer Science, Mathematics, and Physics</p>
+                      <div class="td-section">
+                        <h3 class="td-label">Relevant Coursework</h3>
+                        <ul class="td-list">
+                          <li>CS 131 — Data Structures using Java</li>
+                          <li>CS 230 — Advanced Programming &amp; Algorithms using C++</li>
+                          <li>MATH 220 — Linear Algebra</li>
+                          <li>PHYS 211 — General Physics</li>
+                          <li>ACCT 201 — Financial Accounting</li>
+                        </ul>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Involvement</h3>
+                        <ul class="td-list">
+                          <li>AVC STEM Club</li>
+                        </ul>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">GPA</h3>
+                        <p class="td-desc">3.50</p>
+                      </div>
+                    </template>
                   </div>
                   <div class="pv-track"
                        data-name="The Palmdale Aerospace Academy"
-                       data-degree="High School Diploma"
-                       data-dates="2018 – 2022"
-                       data-desc="Graduated from a STEM-focused high school with an aerospace and engineering curriculum, laying the groundwork for further study in computer science."
+                       data-status="Graduated: June 2022"
                        data-logo="/images/logos/tpaa.jpg">
                     <div class="pv-track-img">
                       <img src="/images/logos/tpaa.jpg" alt="The Palmdale Aerospace Academy logo" />
                     </div>
                     <div class="pv-track-info">
                       <span class="pv-track-name">The Palmdale Aerospace Academy</span>
-                      <span class="pv-track-sub">High School Diploma · 2018–2022</span>
+                      <span class="pv-track-sub">High School Diploma · Grad. June 2022</span>
                     </div>
                     <div class="pv-track-num">3</div>
+                    <template>
+                      <p class="td-degree">High School Diploma</p>
+                      <p class="td-desc">Attending a STEM-focused school sparked my interest in technology, engineering, and other STEM fields, motivating me to pursue computer science and continue developing my technical skills.</p>
+                      <div class="td-section">
+                        <h3 class="td-label">GPA</h3>
+                        <p class="td-desc">4.04</p>
+                      </div>
+                    </template>
                   </div>
                 </div>
               </div>
@@ -607,19 +659,38 @@
                 <span class="pv-topbar-title">Education</span>
                 <div></div>
               </div>
-              <div class="pv-fixed">
-                <div class="pv-cover" id="trackDetailCover">
-                  <img class="pv-cover-logo" id="trackDetailLogo" src="" alt="" />
-                </div>
-                <div class="pv-info-row">
-                  <div class="pv-info">
+              <div class="pv-scroll" id="trackDetailScroll">
+                <div class="td-content" id="trackDetailContent">
+                  <div class="td-hero" id="trackDetailHero">
+                    <div class="pv-cover" id="trackDetailCover">
+                      <img class="pv-cover-logo" id="trackDetailLogo" src="" alt="" />
+                    </div>
+                  </div>
+                  <div class="td-player" id="trackDetailPlayer">
                     <h2 class="pv-title" id="trackDetailName">&nbsp;</h2>
                     <p class="pv-subtitle" id="trackDetailMeta">&nbsp;</p>
+                    <div class="splash-waveform td-waveform">
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="td-controls">
+                      <button class="td-ctrl-btn" id="trackPrevBtn" aria-label="Previous school">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                      </button>
+                      <button class="pv-play-btn td-play-btn" id="trackPlayBtn" aria-label="Play">
+                        <svg viewBox="0 0 24 24" fill="currentColor" id="trackPlayIcon"><path d="M8 5v14l11-7z"/></svg>
+                      </button>
+                      <button class="td-ctrl-btn" id="trackNextBtn" aria-label="Next school">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                      </button>
+                    </div>
                   </div>
+                  <div id="trackDetailBody"></div>
                 </div>
-              </div>
-              <div class="pv-scroll">
-                <p class="td-desc" id="trackDetailDesc"></p>
               </div>
             </div>
 

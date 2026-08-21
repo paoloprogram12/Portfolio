@@ -596,6 +596,7 @@ html, body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-anchor: none;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
   padding: 0% 5% 35%;
@@ -772,6 +773,119 @@ html, body {
   font-size: clamp(10px, 1.2vw, 14px);
   line-height: 1.7;
   color: rgba(30,24,16,0.65);
+}
+
+.td-degree {
+  font-size: clamp(12px, 1.4vw, 16px);
+  font-weight: 700;
+  color: #1A1610;
+  line-height: 1.4;
+}
+
+.td-section {
+  margin-top: 24px;
+}
+
+.td-label {
+  font-size: clamp(9px, 1vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(30,24,16,0.40);
+  margin-bottom: 10px;
+}
+
+.td-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.td-list li {
+  font-size: clamp(10px, 1.2vw, 14px);
+  line-height: 1.5;
+  color: rgba(30,24,16,0.65);
+  position: relative;
+  padding-left: 14px;
+}
+
+.td-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(30,24,16,0.35);
+}
+
+/* ── TRACK DETAIL PLAYER (hero + sticky controls) ────────────── */
+.td-content {
+  transition: opacity 0.22s ease;
+}
+
+.td-content.td-transitioning {
+  opacity: 0;
+}
+
+.td-hero {
+  padding: 1% 5% 0;
+}
+
+.td-player {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(to bottom, rgba(245,240,232,0) 0px, #F5F0E8 28px, #F5F0E8 100%);
+  padding: 2% 5% 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#trackDetailBody {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+#trackDetailBody.td-visible {
+  opacity: 1;
+}
+
+.td-waveform {
+  margin-top: 6%;
+}
+
+.td-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vw, 40px);
+  margin-top: 4%;
+}
+
+.td-ctrl-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(30,24,16,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: opacity 0.15s ease;
+}
+
+.td-ctrl-btn:hover { opacity: 0.65; }
+
+.td-ctrl-btn svg {
+  width: clamp(22px, 2.6vw, 30px);
+  height: clamp(22px, 2.6vw, 30px);
 }
 
 /* ── WAVEFORM ───────────────────────────────────────────────── */
