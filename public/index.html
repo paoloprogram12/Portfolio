@@ -464,13 +464,13 @@
                   <svg class="playlist-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
                 </div>
 
-                <div class="playlist-item">
+                <div class="playlist-item" id="openSkills">
                   <div class="playlist-cover" style="background: #302b63;">
                     <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M9 11.75A1.25 1.25 0 0 0 7.75 13 1.25 1.25 0 0 0 9 14.25 1.25 1.25 0 0 0 10.25 13 1.25 1.25 0 0 0 9 11.75zm6 0A1.25 1.25 0 0 0 13.75 13 1.25 1.25 0 0 0 15 14.25 1.25 1.25 0 0 0 16.25 13 1.25 1.25 0 0 0 15 11.75zM12 2a10 10 0 0 0-10 10 10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2z"/></svg>
                   </div>
                   <div class="playlist-info">
                     <span class="playlist-name">Skills</span>
-                    <span class="playlist-count">8 tracks</span>
+                    <span class="playlist-count">7 tracks</span>
                   </div>
                   <svg class="playlist-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
                 </div>
@@ -643,6 +643,220 @@
                       </div>
                     </template>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SKILLS PLAYLIST VIEW -->
+            <div class="playlist-view" id="skillsView">
+              <div class="pv-topbar">
+                <button class="pv-back-btn" id="skillsBack">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>
+                </button>
+                <span class="pv-topbar-title">Playlist</span>
+                <div></div>
+              </div>
+              <div class="pv-fixed">
+                <div class="pv-cover" style="background: #302b63;">
+                  <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M9 11.75A1.25 1.25 0 0 0 7.75 13 1.25 1.25 0 0 0 9 14.25 1.25 1.25 0 0 0 10.25 13 1.25 1.25 0 0 0 9 11.75zm6 0A1.25 1.25 0 0 0 13.75 13 1.25 1.25 0 0 0 15 14.25 1.25 1.25 0 0 0 16.25 13 1.25 1.25 0 0 0 15 11.75zM12 2a10 10 0 0 0-10 10 10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2z"/></svg>
+                </div>
+                <div class="pv-info-row">
+                  <div class="pv-info">
+                    <h2 class="pv-title">Skills</h2>
+                    <p class="pv-subtitle">7 tracks</p>
+                  </div>
+                  <div class="pv-controls">
+                    <button class="pv-play-btn" id="skillsPlayBtn" aria-label="Play Skills">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="pv-scroll">
+                <div class="pv-tracks">
+
+                  <div class="pv-track"
+                       data-name="Programming Languages"
+                       data-status="8 skills">
+                    <div class="pv-track-img" style="background: #6c5ce7; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM6 9.5l3 3-3 3-1-1 2-2-2-2 1-1zm5 5h5v1.5h-5V14.5z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">Programming Languages</span>
+                      <span class="pv-track-sub">8 skills</span>
+                    </div>
+                    <div class="pv-track-num">1</div>
+                    <template>
+                      <ul class="td-list">
+                        <li>Python</li>
+                        <li>JavaScript</li>
+                        <li>TypeScript</li>
+                        <li>Java</li>
+                        <li>C++</li>
+                        <li>SQL</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                      </ul>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="Frameworks & Development Technologies"
+                       data-status="6 skills">
+                    <div class="pv-track-img" style="background: #00b894; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">Frameworks &amp; Development Technologies</span>
+                      <span class="pv-track-sub">6 skills</span>
+                    </div>
+                    <div class="pv-track-num">2</div>
+                    <template>
+                      <ul class="td-list">
+                        <li>React</li>
+                        <li>Streamlit</li>
+                        <li>PyGame</li>
+                        <li>SQLite</li>
+                        <li>Git</li>
+                        <li>GitHub</li>
+                      </ul>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="Cloud & Technical Tools"
+                       data-status="6 skills">
+                    <div class="pv-track-img" style="background: #0984e3; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">Cloud &amp; Technical Tools</span>
+                      <span class="pv-track-sub">6 skills</span>
+                    </div>
+                    <div class="pv-track-num">3</div>
+                    <template>
+                      <ul class="td-list">
+                        <li>AWS</li>
+                        <li>GitHub</li>
+                        <li>Microsoft Excel</li>
+                        <li>Google Sheets</li>
+                        <li>Google Workspace</li>
+                        <li>Microsoft Office</li>
+                      </ul>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="APIs & Integrations"
+                       data-status="5 skills">
+                    <div class="pv-track-img" style="background: #e17055; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">APIs &amp; Integrations</span>
+                      <span class="pv-track-sub">5 skills</span>
+                    </div>
+                    <div class="pv-track-num">4</div>
+                    <template>
+                      <ul class="td-list">
+                        <li>Spotify API</li>
+                        <li>Gemini API</li>
+                        <li>Amadeus API</li>
+                        <li>SendGrid</li>
+                        <li>Twilio</li>
+                      </ul>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="AI / Machine Learning"
+                       data-status="8 skills">
+                    <div class="pv-track-img" style="background: #00cec9; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">AI / Machine Learning</span>
+                      <span class="pv-track-sub">8 skills</span>
+                    </div>
+                    <div class="pv-track-num">5</div>
+                    <template>
+                      <ul class="td-list">
+                        <li>Machine Learning</li>
+                        <li>AI Application Development</li>
+                        <li>Time-Series Forecasting</li>
+                        <li>Model Evaluation</li>
+                        <li>Post-Training Quantization</li>
+                        <li>Data Analysis</li>
+                        <li>Data Visualization</li>
+                        <li>Large-Scale Experimentation</li>
+                      </ul>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="Product & Project Skills"
+                       data-status="16 skills">
+                    <div class="pv-track-img" style="background: #d68910; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">Product &amp; Project Skills</span>
+                      <span class="pv-track-sub">16 skills</span>
+                    </div>
+                    <div class="pv-track-num">6</div>
+                    <template>
+                      <ul class="td-list">
+                        <li>Project Coordination</li>
+                        <li>Requirements Gathering</li>
+                        <li>Feature Prioritization</li>
+                        <li>Sprint Planning</li>
+                        <li>User Stories</li>
+                        <li>Scrum Boards</li>
+                        <li>Progress Tracking</li>
+                        <li>Technical Documentation</li>
+                        <li>Stakeholder Communication</li>
+                        <li>Cross-Functional Collaboration</li>
+                        <li>Product Requirements</li>
+                        <li>MVP Scoping</li>
+                        <li>Risk Identification</li>
+                        <li>Team Coordination</li>
+                        <li>Technical Communication</li>
+                        <li>Translating Business Requirements into Technical Tasks</li>
+                      </ul>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="Professional Strengths"
+                       data-status="14 skills">
+                    <div class="pv-track-img" style="background: #2d3436; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">Professional Strengths</span>
+                      <span class="pv-track-sub">14 skills</span>
+                    </div>
+                    <div class="pv-track-num">7</div>
+                    <template>
+                      <ul class="td-list">
+                        <li>Leadership</li>
+                        <li>Communication</li>
+                        <li>Problem-Solving</li>
+                        <li>Analytical Thinking</li>
+                        <li>Organization</li>
+                        <li>Adaptability</li>
+                        <li>Time Management</li>
+                        <li>Team Collaboration</li>
+                        <li>Customer Service</li>
+                        <li>Independent Learning</li>
+                        <li>Curiosity</li>
+                        <li>Ownership</li>
+                        <li>Working Under Time Constraints</li>
+                        <li>Technical and Non-Technical Communication</li>
+                      </ul>
+                    </template>
+                  </div>
+
                 </div>
               </div>
             </div>

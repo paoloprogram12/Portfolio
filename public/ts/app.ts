@@ -40,6 +40,11 @@ class LandingScene {
     const interestsBack = document.getElementById('interestsBack');
     const interestsPlayBtn = document.getElementById('interestsPlayBtn');
 
+    const skillsCard = document.getElementById('openSkills');
+    const skillsView = document.getElementById('skillsView');
+    const skillsBack = document.getElementById('skillsBack');
+    const skillsPlayBtn = document.getElementById('skillsPlayBtn');
+
     const trackView   = document.getElementById('trackDetailView');
     const trackBack   = document.getElementById('trackDetailBack');
     const trackTopbarTitle = document.getElementById('trackDetailTopbarTitle');
@@ -97,6 +102,14 @@ class LandingScene {
 
     interestsBack?.addEventListener('click', () => {
       if (interestsView) hideView(interestsView);
+    });
+
+    skillsCard?.addEventListener('click', () => {
+      if (skillsView) showView(skillsView);
+    });
+
+    skillsBack?.addEventListener('click', () => {
+      if (skillsView) hideView(skillsView);
     });
 
     // Each playlist's own tracks (education, connect, ...) open a shared
@@ -222,6 +235,12 @@ class LandingScene {
     const interestsTracksEl = interestsView?.querySelector('.pv-tracks') ?? null;
     interestsPlayBtn?.addEventListener('click', () => {
       openPlaylist(interestsTracksEl, 0);
+      requestAnimationFrame(() => startPlayback());
+    });
+
+    const skillsTracksEl = skillsView?.querySelector('.pv-tracks') ?? null;
+    skillsPlayBtn?.addEventListener('click', () => {
+      openPlaylist(skillsTracksEl, 0);
       requestAnimationFrame(() => startPlayback());
     });
   }
