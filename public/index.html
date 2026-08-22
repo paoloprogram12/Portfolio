@@ -442,13 +442,13 @@
                   <svg class="playlist-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
                 </div>
 
-                <div class="playlist-item">
+                <div class="playlist-item" id="openWorkExperience">
                   <div class="playlist-cover" style="background: #11998e;">
                     <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.51 16.49 1 14.64 1c-1.11 0-2.07.51-2.73 1.28L12 2.41l-.91-1.13C10.43 1.51 9.47 1 8.36 1 6.51 1 5 2.51 5 4.64c0 .48.11.92.18 1.36H3c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h17c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
                   </div>
                   <div class="playlist-info">
                     <span class="playlist-name">Work Experience</span>
-                    <span class="playlist-count">2 tracks</span>
+                    <span class="playlist-count">4 tracks</span>
                   </div>
                   <svg class="playlist-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
                 </div>
@@ -643,6 +643,146 @@
                       </div>
                     </template>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- WORK EXPERIENCE PLAYLIST VIEW -->
+            <div class="playlist-view" id="workExperienceView">
+              <div class="pv-topbar">
+                <button class="pv-back-btn" id="workExperienceBack">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>
+                </button>
+                <span class="pv-topbar-title">Playlist</span>
+                <div></div>
+              </div>
+              <div class="pv-fixed">
+                <div class="pv-cover" style="background: #11998e;">
+                  <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.51 16.49 1 14.64 1c-1.11 0-2.07.51-2.73 1.28L12 2.41l-.91-1.13C10.43 1.51 9.47 1 8.36 1 6.51 1 5 2.51 5 4.64c0 .48.11.92.18 1.36H3c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h17c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
+                </div>
+                <div class="pv-info-row">
+                  <div class="pv-info">
+                    <h2 class="pv-title">Work Experience</h2>
+                    <p class="pv-subtitle">4 tracks</p>
+                  </div>
+                  <div class="pv-controls">
+                    <button class="pv-play-btn" id="workExperiencePlayBtn" aria-label="Play Work Experience">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="pv-scroll">
+                <div class="pv-tracks">
+
+                  <div class="pv-track"
+                       data-name="Neurogica — Tokyo, Japan"
+                       data-status="June 2026 – August 2026">
+                    <div class="pv-track-img" style="background: #1abc9c; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">Neurogica — Tokyo, Japan</span>
+                      <span class="pv-track-sub">Software Engineering / Machine Learning Intern · June 2026 – August 2026</span>
+                    </div>
+                    <div class="pv-track-num">1</div>
+                    <template>
+                      <p class="td-degree">Software Engineering / Machine Learning Intern</p>
+                      <ul class="td-list">
+                        <li>Developed an interactive Python model-comparison application for evaluating the effects of post-training quantization on time-series forecasting models.</li>
+                        <li>Compared model performance across metrics including forecast accuracy, prediction error, inference latency, prediction intervals, quantiles, and uncertainty distributions.</li>
+                        <li>Designed and executed large-scale AWS experiments involving millions of forecast trajectories to investigate how reduced numerical precision affected model behavior.</li>
+                        <li>Analyzed experimental results and translated technical findings into clear visualizations and comparisons.</li>
+                        <li>Presented project progress and technical findings to supervisors, incorporated feedback, and iterated on the application throughout the internship.</li>
+                        <li>Conducted research into model quantization and its potential impact on prediction quality, uncertainty, and model efficiency.</li>
+                        <li>Worked in an international professional environment while balancing independent technical work with recurring team communication and project updates.</li>
+                      </ul>
+                      <div class="td-section">
+                        <h3 class="td-label">Key Skills</h3>
+                        <p class="td-desc">Python, Machine Learning, Time-Series Forecasting, AWS, Data Analysis, Data Visualization, Research, Technical Communication, Model Evaluation</p>
+                      </div>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="HexHomes — Riverside, California"
+                       data-status="March 2026 – June 2026">
+                    <div class="pv-track-img" style="background: #3498db; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.9 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">HexHomes — Riverside, California</span>
+                      <span class="pv-track-sub">Full-Stack Developer · March 2026 – June 2026</span>
+                    </div>
+                    <div class="pv-track-num">2</div>
+                    <template>
+                      <p class="td-degree">Full-Stack Developer</p>
+                      <ul class="td-list">
+                        <li>Expanded and restructured core website components while implementing new features to improve functionality and user experience.</li>
+                        <li>Collaborated with marketing, a lead developer, and other team members to translate business and product requirements into technical solutions.</li>
+                        <li>Used Git and GitHub to manage code changes, collaborate on development, and maintain organized project workflows.</li>
+                        <li>Worked across technical and non-technical teams to understand requested features and implement changes aligned with business needs.</li>
+                      </ul>
+                      <div class="td-section">
+                        <h3 class="td-label">Key Skills</h3>
+                        <p class="td-desc">Full-Stack Development, GitHub, Requirements Gathering, Cross-Functional Collaboration, Web Development, Product Requirements</p>
+                      </div>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="City of Palmdale — Palmdale, California"
+                       data-status="October 2021 – December 2021">
+                    <div class="pv-track-img" style="background: #7f8c8d; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">City of Palmdale — Palmdale, California</span>
+                      <span class="pv-track-sub">Traffic Engineering Intern · October 2021 – December 2021</span>
+                    </div>
+                    <div class="pv-track-num">3</div>
+                    <template>
+                      <p class="td-degree">Traffic Engineering Intern</p>
+                      <ul class="td-list">
+                        <li>Deployed and monitored more than 50 traffic counters to collect data for transportation and infrastructure analysis.</li>
+                        <li>Collected, organized, and validated traffic data used by engineers to evaluate roadway conditions and project requirements.</li>
+                        <li>Prepared reports and technical documentation based on collected traffic information.</li>
+                        <li>Supported engineering staff with data collection and field operations for traffic-related projects.</li>
+                      </ul>
+                      <div class="td-section">
+                        <h3 class="td-label">Key Skills</h3>
+                        <p class="td-desc">Data Collection, Data Organization, Technical Documentation, Field Operations, Engineering Support</p>
+                      </div>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="Target — Palmdale / Riverside, California"
+                       data-status="October 2022 – April 2026">
+                    <div class="pv-track-img" style="background: #CC0000; color: rgba(255,255,255,0.95);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-7.5c-1.38 0-2.5 1.12-2.5 2.5s1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5-1.12-2.5-2.5-2.5z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">Target — Palmdale / Riverside, California</span>
+                      <span class="pv-track-sub">Target Team Member · October 2022 – April 2026</span>
+                    </div>
+                    <div class="pv-track-num">4</div>
+                    <template>
+                      <p class="td-degree">Target Team Member</p>
+                      <ul class="td-list">
+                        <li>Assisted more than 100 customers per shift while resolving order issues and maintaining service accuracy in a fast-paced environment.</li>
+                        <li>Improved drive-up fulfillment efficiency by identifying workflow bottlenecks and coordinating task adjustments with team members.</li>
+                        <li>Maintained organized staging systems and verified order accuracy before customer handoff.</li>
+                        <li>Supported coworkers during high-volume periods to maintain service quality and operational efficiency.</li>
+                        <li>Developed strong communication, customer service, teamwork, adaptability, and time-management skills.</li>
+                      </ul>
+                      <div class="td-section">
+                        <h3 class="td-label">Key Skills</h3>
+                        <p class="td-desc">Customer Service, Operations, Teamwork, Communication, Problem-Solving, Workflow Improvement</p>
+                      </div>
+                    </template>
+                  </div>
+
                 </div>
               </div>
             </div>

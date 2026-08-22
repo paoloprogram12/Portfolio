@@ -43,6 +43,10 @@
       const contributionsView = document.getElementById("contributionsView");
       const contributionsBack = document.getElementById("contributionsBack");
       const contributionsPlayBtn = document.getElementById("contributionsPlayBtn");
+      const workExperienceCard = document.getElementById("openWorkExperience");
+      const workExperienceView = document.getElementById("workExperienceView");
+      const workExperienceBack = document.getElementById("workExperienceBack");
+      const workExperiencePlayBtn = document.getElementById("workExperiencePlayBtn");
       const trackView = document.getElementById("trackDetailView");
       const trackBack = document.getElementById("trackDetailBack");
       const trackTopbarTitle = document.getElementById("trackDetailTopbarTitle");
@@ -115,6 +119,14 @@
       contributionsBack?.addEventListener("click", () => {
         if (contributionsView)
           hideView(contributionsView);
+      });
+      workExperienceCard?.addEventListener("click", () => {
+        if (workExperienceView)
+          showView(workExperienceView);
+      });
+      workExperienceBack?.addEventListener("click", () => {
+        if (workExperienceView)
+          hideView(workExperienceView);
       });
       let currentTracks = [];
       let currentTrackIndex = 0;
@@ -234,6 +246,11 @@
       const contributionsTracksEl = contributionsView?.querySelector(".pv-tracks") ?? null;
       contributionsPlayBtn?.addEventListener("click", () => {
         openPlaylist(contributionsTracksEl, 0);
+        requestAnimationFrame(() => startPlayback());
+      });
+      const workExperienceTracksEl = workExperienceView?.querySelector(".pv-tracks") ?? null;
+      workExperiencePlayBtn?.addEventListener("click", () => {
+        openPlaylist(workExperienceTracksEl, 0);
         requestAnimationFrame(() => startPlayback());
       });
     }
