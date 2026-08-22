@@ -51,6 +51,10 @@
       const aboutMeView = document.getElementById("aboutMeView");
       const aboutMeBack = document.getElementById("aboutMeBack");
       const aboutMePlayBtn = document.getElementById("aboutMePlayBtn");
+      const projectsCard = document.getElementById("openProjects");
+      const projectsView = document.getElementById("projectsView");
+      const projectsBack = document.getElementById("projectsBack");
+      const projectsPlayBtn = document.getElementById("projectsPlayBtn");
       const trackView = document.getElementById("trackDetailView");
       const trackBack = document.getElementById("trackDetailBack");
       const trackTopbarTitle = document.getElementById("trackDetailTopbarTitle");
@@ -139,6 +143,14 @@
       aboutMeBack?.addEventListener("click", () => {
         if (aboutMeView)
           hideView(aboutMeView);
+      });
+      projectsCard?.addEventListener("click", () => {
+        if (projectsView)
+          showView(projectsView);
+      });
+      projectsBack?.addEventListener("click", () => {
+        if (projectsView)
+          hideView(projectsView);
       });
       let currentTracks = [];
       let currentTrackIndex = 0;
@@ -268,6 +280,11 @@
       const aboutMeTracksEl = aboutMeView?.querySelector(".pv-tracks") ?? null;
       aboutMePlayBtn?.addEventListener("click", () => {
         openPlaylist(aboutMeTracksEl, 0);
+        requestAnimationFrame(() => startPlayback());
+      });
+      const projectsTracksEl = projectsView?.querySelector(".pv-tracks") ?? null;
+      projectsPlayBtn?.addEventListener("click", () => {
+        openPlaylist(projectsTracksEl, 0);
         requestAnimationFrame(() => startPlayback());
       });
     }
