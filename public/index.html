@@ -486,13 +486,13 @@
                   <svg class="playlist-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
                 </div>
 
-                <div class="playlist-item">
+                <div class="playlist-item" id="openContributions">
                   <div class="playlist-cover" style="background: #c0392b;">
                     <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
                   </div>
                   <div class="playlist-info">
                     <span class="playlist-name">Contributions</span>
-                    <span class="playlist-count">4 tracks</span>
+                    <span class="playlist-count">5 tracks</span>
                   </div>
                   <svg class="playlist-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
                 </div>
@@ -643,6 +643,145 @@
                       </div>
                     </template>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONTRIBUTIONS PLAYLIST VIEW -->
+            <div class="playlist-view" id="contributionsView">
+              <div class="pv-topbar">
+                <button class="pv-back-btn" id="contributionsBack">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>
+                </button>
+                <span class="pv-topbar-title">Playlist</span>
+                <div></div>
+              </div>
+              <div class="pv-fixed">
+                <div class="pv-cover" style="background: #c0392b;">
+                  <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                </div>
+                <div class="pv-info-row">
+                  <div class="pv-info">
+                    <h2 class="pv-title">Contributions</h2>
+                    <p class="pv-subtitle">5 tracks</p>
+                  </div>
+                  <div class="pv-controls">
+                    <button class="pv-play-btn" id="contributionsPlayBtn" aria-label="Play Contributions">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="pv-scroll">
+                <div class="pv-tracks">
+
+                  <div class="pv-track"
+                       data-name="ACM at UC Riverside"
+                       data-status="Website Development Team">
+                    <div class="pv-track-img" style="background: #2980b9; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">ACM at UC Riverside</span>
+                      <span class="pv-track-sub">Website Development Team</span>
+                    </div>
+                    <div class="pv-track-num">1</div>
+                    <template>
+                      <p class="td-degree">Website Development Team</p>
+                      <ul class="td-list">
+                        <li>Collaborated with approximately 4–6 students to plan and develop a full-stack website.</li>
+                        <li>Coordinated development responsibilities and feature implementation with team members.</li>
+                        <li>Used GitHub to track progress, communicate updates, manage code, and resolve project blockers.</li>
+                        <li>Gained experience working within a structured student development team.</li>
+                      </ul>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="AVC STEM Club"
+                       data-status="Antelope Valley College">
+                    <div class="pv-track-img" style="background: #27ae60; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.8 18.4L14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">AVC STEM Club</span>
+                      <span class="pv-track-sub">Antelope Valley College</span>
+                    </div>
+                    <div class="pv-track-num">2</div>
+                    <template>
+                      <ul class="td-list">
+                        <li>Participated in STEM-focused activities and projects while attending Antelope Valley College.</li>
+                        <li>Led a small development team in creating an interactive Halloween trivia website for a campus event.</li>
+                        <li>Helped coordinate responsibilities, development tasks, and event requirements.</li>
+                      </ul>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="CutieHack — UC Riverside"
+                       data-status="12-Hour Hackathon · November 2025">
+                    <div class="pv-track-img" style="background: #8e44ad; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">CutieHack — UC Riverside</span>
+                      <span class="pv-track-sub">12-Hour Hackathon · November 2025</span>
+                    </div>
+                    <div class="pv-track-num">3</div>
+                    <template>
+                      <p class="td-degree">12-Hour Hackathon | November 2025</p>
+                      <ul class="td-list">
+                        <li>Participated in my first hackathon as part of a four-person team.</li>
+                        <li>Helped create Highlander OrgQuest, a platform for discovering UCR student organizations.</li>
+                        <li>Experienced rapid ideation, feature prioritization, teamwork, and software development within a 12-hour deadline.</li>
+                      </ul>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="CitrusHack"
+                       data-status="48-Hour Hackathon · 2026">
+                    <div class="pv-track-img" style="background: #16a085; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">CitrusHack</span>
+                      <span class="pv-track-sub">48-Hour Hackathon · 2026</span>
+                    </div>
+                    <div class="pv-track-num">4</div>
+                    <template>
+                      <p class="td-degree">48-Hour Hackathon | 2026</p>
+                      <ul class="td-list">
+                        <li>Participated in a larger and more technically advanced hackathon after completing CutieHack.</li>
+                        <li>Collaborated with teammates to develop EyeSpy, an AI-powered travel-safety platform.</li>
+                        <li>Worked with generative AI technology and helped develop a functional MVP under a 48-hour deadline.</li>
+                        <li>Expanded my experience with product ideation, technical implementation, and collaborative problem-solving.</li>
+                      </ul>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
+                       data-name="CoScale Agency"
+                       data-status="Independent Entrepreneurial Project">
+                    <div class="pv-track-img" style="background: #d35400; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">CoScale Agency</span>
+                      <span class="pv-track-sub">Independent Entrepreneurial Project</span>
+                    </div>
+                    <div class="pv-track-num">5</div>
+                    <template>
+                      <p class="td-degree">Independent Entrepreneurial Project</p>
+                      <ul class="td-list">
+                        <li>Began exploring the process of creating a small web-development and digital-marketing agency serving businesses in Southern California.</li>
+                        <li>Researched how to identify potential clients, understand business needs, develop websites, and communicate service value.</li>
+                        <li>Used the project as an opportunity to learn more about entrepreneurship, sales, marketing, client acquisition, and business development.</li>
+                        <li>Currently an early-stage learning project rather than an established company.</li>
+                      </ul>
+                    </template>
+                  </div>
+
                 </div>
               </div>
             </div>

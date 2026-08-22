@@ -39,6 +39,10 @@
       const skillsView = document.getElementById("skillsView");
       const skillsBack = document.getElementById("skillsBack");
       const skillsPlayBtn = document.getElementById("skillsPlayBtn");
+      const contributionsCard = document.getElementById("openContributions");
+      const contributionsView = document.getElementById("contributionsView");
+      const contributionsBack = document.getElementById("contributionsBack");
+      const contributionsPlayBtn = document.getElementById("contributionsPlayBtn");
       const trackView = document.getElementById("trackDetailView");
       const trackBack = document.getElementById("trackDetailBack");
       const trackTopbarTitle = document.getElementById("trackDetailTopbarTitle");
@@ -103,6 +107,14 @@
       skillsBack?.addEventListener("click", () => {
         if (skillsView)
           hideView(skillsView);
+      });
+      contributionsCard?.addEventListener("click", () => {
+        if (contributionsView)
+          showView(contributionsView);
+      });
+      contributionsBack?.addEventListener("click", () => {
+        if (contributionsView)
+          hideView(contributionsView);
       });
       let currentTracks = [];
       let currentTrackIndex = 0;
@@ -217,6 +229,11 @@
       const skillsTracksEl = skillsView?.querySelector(".pv-tracks") ?? null;
       skillsPlayBtn?.addEventListener("click", () => {
         openPlaylist(skillsTracksEl, 0);
+        requestAnimationFrame(() => startPlayback());
+      });
+      const contributionsTracksEl = contributionsView?.querySelector(".pv-tracks") ?? null;
+      contributionsPlayBtn?.addEventListener("click", () => {
+        openPlaylist(contributionsTracksEl, 0);
         requestAnimationFrame(() => startPlayback());
       });
     }
