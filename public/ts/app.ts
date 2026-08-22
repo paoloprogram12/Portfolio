@@ -55,6 +55,11 @@ class LandingScene {
     const workExperienceBack = document.getElementById('workExperienceBack');
     const workExperiencePlayBtn = document.getElementById('workExperiencePlayBtn');
 
+    const aboutMeCard = document.getElementById('openAboutMe');
+    const aboutMeView = document.getElementById('aboutMeView');
+    const aboutMeBack = document.getElementById('aboutMeBack');
+    const aboutMePlayBtn = document.getElementById('aboutMePlayBtn');
+
     const trackView   = document.getElementById('trackDetailView');
     const trackBack   = document.getElementById('trackDetailBack');
     const trackTopbarTitle = document.getElementById('trackDetailTopbarTitle');
@@ -136,6 +141,14 @@ class LandingScene {
 
     workExperienceBack?.addEventListener('click', () => {
       if (workExperienceView) hideView(workExperienceView);
+    });
+
+    aboutMeCard?.addEventListener('click', () => {
+      if (aboutMeView) showView(aboutMeView);
+    });
+
+    aboutMeBack?.addEventListener('click', () => {
+      if (aboutMeView) hideView(aboutMeView);
     });
 
     // Each playlist's own tracks (education, connect, ...) open a shared
@@ -279,6 +292,12 @@ class LandingScene {
     const workExperienceTracksEl = workExperienceView?.querySelector('.pv-tracks') ?? null;
     workExperiencePlayBtn?.addEventListener('click', () => {
       openPlaylist(workExperienceTracksEl, 0);
+      requestAnimationFrame(() => startPlayback());
+    });
+
+    const aboutMeTracksEl = aboutMeView?.querySelector('.pv-tracks') ?? null;
+    aboutMePlayBtn?.addEventListener('click', () => {
+      openPlaylist(aboutMeTracksEl, 0);
       requestAnimationFrame(() => startPlayback());
     });
   }

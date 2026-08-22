@@ -453,7 +453,7 @@
                   <svg class="playlist-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
                 </div>
 
-                <div class="playlist-item">
+                <div class="playlist-item" id="openAboutMe">
                   <div class="playlist-cover" style="background: #4286f4;">
                     <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                   </div>
@@ -643,6 +643,57 @@
                       </div>
                     </template>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ABOUT ME PLAYLIST VIEW -->
+            <div class="playlist-view" id="aboutMeView">
+              <div class="pv-topbar">
+                <button class="pv-back-btn" id="aboutMeBack">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>
+                </button>
+                <span class="pv-topbar-title">Playlist</span>
+                <div></div>
+              </div>
+              <div class="pv-fixed">
+                <div class="pv-cover" style="background: #4286f4;">
+                  <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                </div>
+                <div class="pv-info-row">
+                  <div class="pv-info">
+                    <h2 class="pv-title">About Me</h2>
+                    <p class="pv-subtitle">1 track</p>
+                  </div>
+                  <div class="pv-controls">
+                    <button class="pv-play-btn" id="aboutMePlayBtn" aria-label="Play About Me">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="pv-scroll">
+                <div class="pv-tracks">
+
+                  <div class="pv-track"
+                       data-name="Paolo Salazar"
+                       data-status="Computer Science with Business Applications · UC Riverside">
+                    <div class="pv-track-img" style="background: #4286f4; color: rgba(255,255,255,0.9);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">Paolo Salazar</span>
+                      <span class="pv-track-sub">Computer Science with Business Applications · UC Riverside</span>
+                    </div>
+                    <div class="pv-track-num">1</div>
+                    <template>
+                      <p class="td-desc">I'm Paolo Salazar, a Computer Science with Business Applications student at the University of California, Riverside, with an expected graduation in Summer 2027. Before transferring to UCR, I studied at Antelope Valley College, where I earned associate degrees in Computer Science, Mathematics, and Physics.</p>
+                      <p class="td-desc">My interests sit at the intersection of technology, product development, and business. On the technical side, I'm especially interested in software engineering, artificial intelligence, machine learning, and data-driven applications. I'm also interested in product management, technical project management, product operations, and other roles that combine technical knowledge with planning, communication, and problem-solving.</p>
+                      <p class="td-desc">Through internships, hackathons, academic projects, and personal projects, I've gained experience working across the development lifecycle—from identifying requirements and planning features to building, testing, analyzing, and presenting technical solutions.</p>
+                      <p class="td-desc">I enjoy learning unfamiliar technologies, turning ideas into working products, and collaborating with people from both technical and non-technical backgrounds. Long term, I'm interested in developing the technical, product, and business skills needed to help build and lead meaningful technology products.</p>
+                    </template>
+                  </div>
+
                 </div>
               </div>
             </div>

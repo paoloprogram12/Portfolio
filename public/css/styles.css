@@ -785,6 +785,10 @@ html, body {
   color: rgba(30,24,16,0.65);
 }
 
+.td-desc + .td-desc {
+  margin-top: 16px;
+}
+
 .td-degree {
   font-size: clamp(12px, 1.4vw, 16px);
   font-weight: 700;
