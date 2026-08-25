@@ -410,6 +410,15 @@ html, body {
   color: rgba(60,50,40,0.60);
 }
 
+.splash-mobile-hint {
+  display: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(60,50,40,0.55);
+  text-align: center;
+}
+
 /* ============================================================
    PLAYER VIEW
 ============================================================ */
@@ -1054,5 +1063,9 @@ html, body {
     right: 0;
     bottom: 0;
     border-radius: 0;
+  }
+
+  .splash-mobile-hint {
+    display: block;
   }
 }
