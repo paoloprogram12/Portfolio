@@ -1010,4 +1010,49 @@ html, body {
   :root {
     --phone-w: 92vw;
   }
+
+  /* Full-bleed app mode: hide the room scene and phone bezel,
+     let the app screen fill the entire mobile viewport. */
+  .room {
+    display: none;
+  }
+
+  .phone-stage {
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 2;
+  }
+
+  .phone {
+    filter: none;
+  }
+
+  .btn-power,
+  .btn-vol-up,
+  .btn-vol-down {
+    display: none;
+  }
+
+  .phone-frame {
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .phone-frame::before {
+    display: none;
+  }
+
+  .phone-screen {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+  }
 }
