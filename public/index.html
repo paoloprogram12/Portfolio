@@ -663,7 +663,7 @@
                 <div class="pv-info-row">
                   <div class="pv-info">
                     <h2 class="pv-title">Projects</h2>
-                    <p class="pv-subtitle">8 tracks</p>
+                    <p class="pv-subtitle">9 tracks</p>
                   </div>
                   <div class="pv-controls">
                     <button class="pv-play-btn" id="projectsPlayBtn" aria-label="Play Projects">
@@ -676,6 +676,50 @@
                 <div class="pv-tracks">
 
                   <div class="pv-track"
+                       data-name="Discord Trading Bot"
+                       data-status="August 2026 — In Progress">
+                    <div class="pv-track-img" style="background: #5865F2; color: rgba(255,255,255,0.95);">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.04.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03zM8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                    </div>
+                    <div class="pv-track-info">
+                      <span class="pv-track-name">Discord Trading Bot</span>
+                      <span class="pv-track-sub">August 2026 — In Progress</span>
+                    </div>
+                    <div class="pv-track-num">1</div>
+                    <template>
+                      <div class="td-section">
+                        <h3 class="td-label">GitHub</h3>
+                        <p class="td-desc"><a class="td-link" href="https://github.com/paoloprogram12/discord-trade-bot" target="_blank" rel="noopener">github.com/paoloprogram12/discord-trade-bot &rarr;</a></p>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Overview</h3>
+                        <p class="td-desc">A Discord bot that tracks the Asia, London, and New York trading session hours and automatically posts @everyone alerts in a designated channel when each session opens and closes on weekdays.</p>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Features</h3>
+                        <ul class="td-list">
+                          <li>Monitors three trading sessions on their local market hours: Asia (Asia/Tokyo, 09:00–15:00), London (Europe/London, 08:00–16:30), and New York (US/Eastern, 09:30–16:00).</li>
+                          <li>Posts an open/close alert to a configured channel within a minute of each session boundary, automatically skipping weekends.</li>
+                          <li>Includes a !test command to verify the bot can post to the configured channel.</li>
+                          <li>Configured entirely through environment variables (bot token and channel ID), loaded via .env locally.</li>
+                        </ul>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Deployment</h3>
+                        <p class="td-desc">Runs as a long-running background worker on Railway, deployed directly from GitHub with automatic redeploys on every push to the connected branch.</p>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Technologies</h3>
+                        <p class="td-desc">Python, Discord API, Railway, Environment Configuration</p>
+                      </div>
+                      <div class="td-section">
+                        <h3 class="td-label">Status &amp; Roadmap</h3>
+                        <p class="td-desc">Brand new and actively evolving. Currently building out price alerts and AI integration as the next set of features.</p>
+                      </div>
+                    </template>
+                  </div>
+
+                  <div class="pv-track"
                        data-name="Neurogica Time-Series Quantization Evaluation Dashboard"
                        data-status="August 2026">
                     <div class="pv-track-img" style="background: #16a085; color: rgba(255,255,255,0.9);">
@@ -685,7 +729,7 @@
                       <span class="pv-track-name">Neurogica Time-Series Quantization Evaluation Dashboard</span>
                       <span class="pv-track-sub">August 2026</span>
                     </div>
-                    <div class="pv-track-num">1</div>
+                    <div class="pv-track-num">2</div>
                     <template>
                       <div class="td-section">
                         <h3 class="td-label">GitHub</h3>
@@ -730,7 +774,7 @@
                       <span class="pv-track-name">EyeSpy</span>
                       <span class="pv-track-sub">2026 — CitrusHack</span>
                     </div>
-                    <div class="pv-track-num">2</div>
+                    <div class="pv-track-num">3</div>
                     <template>
                       <div class="td-section">
                         <h3 class="td-label">GitHub</h3>
@@ -776,7 +820,7 @@
                       <span class="pv-track-name">Song Sortify</span>
                       <span class="pv-track-sub">March 2026</span>
                     </div>
-                    <div class="pv-track-num">3</div>
+                    <div class="pv-track-num">4</div>
                     <template>
                       <div class="td-section">
                         <h3 class="td-label">GitHub</h3>
@@ -830,7 +874,7 @@
                       <span class="pv-track-name">Flight Price Tracker</span>
                       <span class="pv-track-sub">January 2026</span>
                     </div>
-                    <div class="pv-track-num">4</div>
+                    <div class="pv-track-num">5</div>
                     <template>
                       <div class="td-section">
                         <h3 class="td-label">GitHub</h3>
@@ -877,7 +921,7 @@
                       <span class="pv-track-name">Highlander OrgQuest</span>
                       <span class="pv-track-sub">November 2025 — CutieHack</span>
                     </div>
-                    <div class="pv-track-num">5</div>
+                    <div class="pv-track-num">6</div>
                     <template>
                       <div class="td-section">
                         <h3 class="td-label">GitHub</h3>
@@ -927,7 +971,7 @@
                       <span class="pv-track-name">PetPlus</span>
                       <span class="pv-track-sub">February 2026</span>
                     </div>
-                    <div class="pv-track-num">6</div>
+                    <div class="pv-track-num">7</div>
                     <template>
                       <div class="td-section">
                         <h3 class="td-label">GitHub</h3>
@@ -972,7 +1016,7 @@
                       <span class="pv-track-name">Flappy Bird Python Remake</span>
                       <span class="pv-track-sub">June 2025</span>
                     </div>
-                    <div class="pv-track-num">7</div>
+                    <div class="pv-track-num">8</div>
                     <template>
                       <div class="td-section">
                         <h3 class="td-label">GitHub</h3>
@@ -1022,7 +1066,7 @@
                       <span class="pv-track-name">Halloween Trivia Game</span>
                       <span class="pv-track-sub">October 2024</span>
                     </div>
-                    <div class="pv-track-num">8</div>
+                    <div class="pv-track-num">9</div>
                     <template>
                       <div class="td-section">
                         <h3 class="td-label">Repository</h3>
@@ -1468,18 +1512,19 @@
 
                   <div class="pv-track"
                        data-name="Cloud & Technical Tools"
-                       data-status="6 skills">
+                       data-status="7 skills">
                     <div class="pv-track-img" style="background: #0984e3; color: rgba(255,255,255,0.9);">
                       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
                     </div>
                     <div class="pv-track-info">
                       <span class="pv-track-name">Cloud &amp; Technical Tools</span>
-                      <span class="pv-track-sub">6 skills</span>
+                      <span class="pv-track-sub">7 skills</span>
                     </div>
                     <div class="pv-track-num">3</div>
                     <template>
                       <ul class="td-list">
                         <li>AWS</li>
+                        <li>Railway</li>
                         <li>GitHub</li>
                         <li>Microsoft Excel</li>
                         <li>Google Sheets</li>
@@ -1491,13 +1536,13 @@
 
                   <div class="pv-track"
                        data-name="APIs & Integrations"
-                       data-status="5 skills">
+                       data-status="6 skills">
                     <div class="pv-track-img" style="background: #e17055; color: rgba(255,255,255,0.9);">
                       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
                     </div>
                     <div class="pv-track-info">
                       <span class="pv-track-name">APIs &amp; Integrations</span>
-                      <span class="pv-track-sub">5 skills</span>
+                      <span class="pv-track-sub">6 skills</span>
                     </div>
                     <div class="pv-track-num">4</div>
                     <template>
@@ -1505,6 +1550,7 @@
                         <li>Spotify API</li>
                         <li>Gemini API</li>
                         <li>Amadeus API</li>
+                        <li>Discord API</li>
                         <li>SendGrid</li>
                         <li>Twilio</li>
                       </ul>
