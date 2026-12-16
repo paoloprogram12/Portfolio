@@ -163,6 +163,15 @@
       const updatePlayIcon = () => {
         if (trackPlayIcon)
           trackPlayIcon.innerHTML = isPlaying ? pauseIconPath : playIconPath;
+        trackPlayBtn?.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
+      };
+      const showDetails = () => {
+        isPlaying = true;
+        updatePlayIcon();
+        if (trackBody) {
+          trackBody.style.maxHeight = "none";
+          trackBody.classList.add("td-visible");
+        }
       };
       const loadTrack = (index) => {
         currentTrackIndex = (index % currentTracks.length + currentTracks.length) % currentTracks.length;
@@ -180,11 +189,8 @@
         const template = track.querySelector("template");
         if (trackBody && template) {
           trackBody.replaceChildren(template.content.cloneNode(true));
-          trackBody.classList.remove("td-visible");
-          trackBody.style.maxHeight = "0px";
         }
-        isPlaying = false;
-        updatePlayIcon();
+        showDetails();
         if (trackScroll)
           trackScroll.scrollTop = 0;
       };
@@ -201,12 +207,7 @@
           showView(trackView);
       };
       const startPlayback = () => {
-        isPlaying = true;
-        updatePlayIcon();
-        if (trackBody) {
-          trackBody.style.maxHeight = `${trackBody.scrollHeight}px`;
-          trackBody.classList.add("td-visible");
-        }
+        showDetails();
         if (trackScroll && trackHero) {
           trackScroll.scrollTo({ top: trackHero.offsetHeight, behavior: "smooth" });
         }
@@ -217,7 +218,7 @@
         trackBody?.classList.remove("td-visible");
         trackScroll?.scrollTo({ top: 0, behavior: "smooth" });
         window.setTimeout(() => {
-          if (trackBody)
+          if (trackBody && !isPlaying)
             trackBody.style.maxHeight = "0px";
         }, 350);
       };
