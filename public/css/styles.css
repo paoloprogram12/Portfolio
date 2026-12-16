@@ -333,7 +333,7 @@ html, body {
 
 .splash-role {
   font-size: clamp(8px, 1vw, 13px);
-  color: rgba(60,50,40,0.45);
+  color: rgba(60,50,40,0.75);
   letter-spacing: 0.06em;
   font-weight: 400;
 }
