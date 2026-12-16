@@ -162,13 +162,33 @@
       let currentTracks = [];
       let currentTrackIndex = 0;
       let isPlaying = false;
+      let roomEffect = "";
       const tracksIn = (container) => Array.from(container.querySelectorAll(":scope > .pv-track[data-name]"));
       const playIconPath = '<path d="M8 5v14l11-7z"/>';
       const pauseIconPath = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+      const scene = document.getElementById("scene");
+      const updateRoomPulse = () => {
+        scene?.classList.toggle("room-pulse", isPlaying && roomEffect === "pulse");
+      };
+      const setRoom = (track) => {
+        const color = track?.dataset.room;
+        roomEffect = track?.dataset.roomEffect ?? "";
+        if (!scene)
+          return;
+        if (color)
+          scene.style.setProperty("--room", color);
+        scene.classList.toggle("room-lit", Boolean(color));
+        scene.classList.toggle("room-dusky", roomEffect === "dusk");
+        updateRoomPulse();
+        if (roomEffect === "flicker" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          scene.classList.add("lamp-flicker");
+        }
+      };
       const updatePlayIcon = () => {
         if (trackPlayIcon)
           trackPlayIcon.innerHTML = isPlaying ? pauseIconPath : playIconPath;
         trackPlayBtn?.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
+        updateRoomPulse();
       };
       const showDetails = () => {
         isPlaying = true;
@@ -182,6 +202,7 @@
         currentTrackIndex = (index % currentTracks.length + currentTracks.length) % currentTracks.length;
         const track = currentTracks[currentTrackIndex];
         const { name, status } = track.dataset;
+        setRoom(track);
         if (trackName)
           trackName.textContent = name ?? "";
         if (trackMeta)
@@ -254,6 +275,7 @@
       trackBack?.addEventListener("click", () => {
         if (trackView)
           hideView(trackView);
+        setRoom(null);
       });
       const eduTracksEl = eduView?.querySelector(".pv-tracks") ?? null;
       eduPlayBtn?.addEventListener("click", () => {
