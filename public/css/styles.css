@@ -922,11 +922,30 @@ html, body {
   text-decoration: none;
 }
 
+/* Website screenshots are wide; phone screenshots are tall */
+.td-shot-wide {
+  width: 250px;
+}
+
+.td-shot-mid {
+  width: 190px;
+}
+
 .td-shot img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 12px;
+}
+
+/* Photos keep their own shape and share one height */
+.td-photo {
+  width: auto;
+}
+
+.td-photo img {
+  width: auto;
+  height: 212px;
 }
 
 .td-shot span {
