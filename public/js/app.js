@@ -6,6 +6,7 @@
       this.initPhoneInteraction();
       this.initDynamicIsland();
       this.initStatusBar();
+      this.initTrackCounts();
       this.initViewTransitions();
     }
     // ── PHONE TAP ───────────────────────────────────────────────
@@ -286,6 +287,26 @@
       projectsPlayBtn?.addEventListener("click", () => {
         openPlaylist(projectsTracksEl, 0);
         requestAnimationFrame(() => startPlayback());
+      });
+    }
+    // ── TRACK COUNTS ────────────────────────────────────────────
+    // Count each section's tracks and show the same number on its library tile
+    // and on its own page, so the two can't drift apart when tracks are added.
+    // Tiles and pages are paired by id: #openProjects -> #projectsView.
+    initTrackCounts() {
+      document.querySelectorAll('.playlist-item[id^="open"]').forEach((tile) => {
+        const section = tile.id.slice("open".length);
+        const view = document.getElementById(`${section.charAt(0).toLowerCase()}${section.slice(1)}View`);
+        if (!view)
+          return;
+        const count = view.querySelectorAll(".pv-tracks > .pv-track[data-name]").length;
+        const label = `${count} ${count === 1 ? "track" : "tracks"}`;
+        const tileCount = tile.querySelector(".playlist-count");
+        const viewCount = view.querySelector(".pv-subtitle");
+        if (tileCount)
+          tileCount.textContent = label;
+        if (viewCount)
+          viewCount.textContent = label;
       });
     }
     // ── STATUS BAR ──────────────────────────────────────────────
