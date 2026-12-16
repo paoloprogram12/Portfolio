@@ -177,6 +177,7 @@ class LandingScene {
     let currentTracks: HTMLElement[] = [];
     let currentTrackIndex = 0;
     let isPlaying = false;
+    let roomEffect = '';
 
     const tracksIn = (container: Element) =>
       Array.from(container.querySelectorAll<HTMLElement>(':scope > .pv-track[data-name]'));
@@ -184,9 +185,32 @@ class LandingScene {
     const playIconPath  = '<path d="M8 5v14l11-7z"/>';
     const pauseIconPath = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
 
+    // ── ROOM COLOR ──
+    // The room's light takes on the open track's color (data-room), and a few
+    // tracks add an effect (data-room-effect). No track or no color: back to blue.
+    const scene = document.getElementById('scene');
+
+    const updateRoomPulse = () => {
+      scene?.classList.toggle('room-pulse', isPlaying && roomEffect === 'pulse');
+    };
+
+    const setRoom = (track: HTMLElement | null) => {
+      const color = track?.dataset.room;
+      roomEffect = track?.dataset.roomEffect ?? '';
+      if (!scene) return;
+      if (color) scene.style.setProperty('--room', color);
+      scene.classList.toggle('room-lit', Boolean(color));
+      scene.classList.toggle('room-dusky', roomEffect === 'dusk');
+      updateRoomPulse();
+      if (roomEffect === 'flicker' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        scene.classList.add('lamp-flicker');
+      }
+    };
+
     const updatePlayIcon = () => {
       if (trackPlayIcon) trackPlayIcon.innerHTML = isPlaying ? pauseIconPath : playIconPath;
       trackPlayBtn?.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
+      updateRoomPulse();
     };
 
     const showDetails = () => {
@@ -202,6 +226,7 @@ class LandingScene {
       currentTrackIndex = ((index % currentTracks.length) + currentTracks.length) % currentTracks.length;
       const track = currentTracks[currentTrackIndex];
       const { name, status } = track.dataset;
+      setRoom(track);
 
       if (trackName) trackName.textContent = name ?? '';
       if (trackMeta) trackMeta.textContent = status ?? '';
@@ -281,6 +306,7 @@ class LandingScene {
 
     trackBack?.addEventListener('click', () => {
       if (trackView) hideView(trackView);
+      setRoom(null);
     });
 
     // Each playlist's own play button jumps straight into its first track, playing.

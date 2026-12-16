@@ -1270,6 +1270,13 @@ html, body {
   stroke-linejoin: round;
 }
 
+/* Song Sortify: the lamp breathes slowly while the track plays */
+.room-pulse .lamp-lit { animation: lampPulse 2.4s ease-in-out infinite; }
+
+@keyframes lampPulse {
+  50% { opacity: 0.68; }
+}
+
 .lamp-flicker .lamp-lit   { animation: lampFlicker 0.95s linear; }
 .lamp-flicker .intro-room { animation: lampFlickerRoom 0.95s linear; }
 
@@ -1301,6 +1308,7 @@ html, body {
 
 /* Reduced motion: one slow dim instead of a flicker */
 @media (prefers-reduced-motion: reduce) {
+  .room-pulse .lamp-lit     { animation: none; }
   .lamp-flicker .lamp-lit   { animation: lampDim 1.4s ease-in-out; }
   .lamp-flicker .intro-room { animation: none; }
 }
@@ -1308,6 +1316,46 @@ html, body {
 @keyframes lampDim {
   50% { opacity: 0.5; }
 }
+
+/* ============================================================
+   ROOM COLOR
+   Opening a track with data-room="#color" sets --room on .scene and adds
+   .room-lit (see setRoom in app.ts). The lamp's light and the city tint fade
+   to that color, then back to blue. Registered as colors so they can fade.
+============================================================ */
+@property --light-bright { syntax: '<color>'; inherits: true; initial-value: #DCE7FF; }
+@property --light-mid { syntax: '<color>'; inherits: true; initial-value: #8FA6E6; }
+@property --light-deep { syntax: '<color>'; inherits: true; initial-value: #41549A; }
+@property --shade-top { syntax: '<color>'; inherits: true; initial-value: #7D8EC8; }
+@property --shade-mid { syntax: '<color>'; inherits: true; initial-value: #B4C4F2; }
+@property --shade-hot { syntax: '<color>'; inherits: true; initial-value: #EDF3FF; }
+
+.room {
+  transition:
+    --light-bright 1s ease, --light-mid 1s ease, --light-deep 1s ease,
+    --shade-top 1s ease, --shade-mid 1s ease, --shade-hot 1s ease;
+}
+
+.room-lit .room {
+  --light-bright: color-mix(in oklab, var(--room) 45%, #FFFFFF);
+  --light-mid: color-mix(in oklab, var(--room) 88%, #FFFFFF);
+  --light-deep: color-mix(in oklab, var(--room) 72%, #000000);
+  --shade-top: color-mix(in oklab, var(--room) 78%, #FFFFFF);
+  --shade-mid: color-mix(in oklab, var(--room) 52%, #FFFFFF);
+  --shade-hot: color-mix(in oklab, var(--room) 16%, #FFFFFF);
+}
+
+.room-tint,
+.room-dusk {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.room-tint { fill: var(--light-mid); }
+
+.room-lit .room-tint  { opacity: 0.16; }
+.room-dusky .room-dusk { opacity: 0.42; }
 
 /* ============================================================
    MOUSE DEPTH

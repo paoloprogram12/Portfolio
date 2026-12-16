@@ -58,27 +58,27 @@
 
         <!-- Floor lamp cool glow on wall -->
         <radialGradient id="lampWall" gradientUnits="userSpaceOnUse" cx="228" cy="300" r="430">
-          <stop offset="0%" stop-color="#DCE7FF" stop-opacity="0.62"/>
-          <stop offset="28%" stop-color="#8FA6E6" stop-opacity="0.3"/>
-          <stop offset="65%" stop-color="#41549A" stop-opacity="0.12"/>
-          <stop offset="100%" stop-color="#41549A" stop-opacity="0"/>
+          <stop offset="0%" style="stop-color: var(--light-bright)" stop-opacity="0.62"/>
+          <stop offset="28%" style="stop-color: var(--light-mid)" stop-opacity="0.3"/>
+          <stop offset="65%" style="stop-color: var(--light-deep)" stop-opacity="0.12"/>
+          <stop offset="100%" style="stop-color: var(--light-deep)" stop-opacity="0"/>
         </radialGradient>
 
         <!-- Shade lit from inside: brightest near the bulb -->
         <linearGradient id="shadeLit" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#7D8EC8" stop-opacity="1"/>
-          <stop offset="45%" stop-color="#B4C4F2" stop-opacity="1"/>
-          <stop offset="100%" stop-color="#EDF3FF" stop-opacity="1"/>
+          <stop offset="0%" style="stop-color: var(--shade-top)" stop-opacity="1"/>
+          <stop offset="45%" style="stop-color: var(--shade-mid)" stop-opacity="1"/>
+          <stop offset="100%" style="stop-color: var(--shade-hot)" stop-opacity="1"/>
         </linearGradient>
         <radialGradient id="shadeInside" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
-          <stop offset="55%" stop-color="#EAF1FF" stop-opacity="1"/>
-          <stop offset="100%" stop-color="#B9C9F6" stop-opacity="1"/>
+          <stop offset="55%" style="stop-color: var(--shade-hot)" stop-opacity="1"/>
+          <stop offset="100%" style="stop-color: var(--shade-mid)" stop-opacity="1"/>
         </radialGradient>
         <radialGradient id="shadeHalo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#DCE7FF" stop-opacity="0.5"/>
-          <stop offset="60%" stop-color="#9FB4EE" stop-opacity="0.16"/>
-          <stop offset="100%" stop-color="#9FB4EE" stop-opacity="0"/>
+          <stop offset="0%" style="stop-color: var(--light-bright)" stop-opacity="0.5"/>
+          <stop offset="60%" style="stop-color: var(--light-mid)" stop-opacity="0.16"/>
+          <stop offset="100%" style="stop-color: var(--light-mid)" stop-opacity="0"/>
         </radialGradient>
 
         <!-- Shade rounding: darker at the sides -->
@@ -103,16 +103,16 @@
 
         <!-- Light beam: fades out toward the floor -->
         <linearGradient id="lampBeam" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#DCE7FF" stop-opacity="0.42"/>
-          <stop offset="45%" stop-color="#DCE7FF" stop-opacity="0.16"/>
-          <stop offset="100%" stop-color="#DCE7FF" stop-opacity="0"/>
+          <stop offset="0%" style="stop-color: var(--light-bright)" stop-opacity="0.42"/>
+          <stop offset="45%" style="stop-color: var(--light-bright)" stop-opacity="0.16"/>
+          <stop offset="100%" style="stop-color: var(--light-bright)" stop-opacity="0"/>
         </linearGradient>
 
         <!-- Floor lamp floor pool — cool -->
         <radialGradient id="lampFloor" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#DCE7FF" stop-opacity="0.5"/>
-          <stop offset="55%" stop-color="#41549A" stop-opacity="0.2"/>
-          <stop offset="100%" stop-color="#41549A" stop-opacity="0"/>
+          <stop offset="0%" style="stop-color: var(--light-bright)" stop-opacity="0.5"/>
+          <stop offset="55%" style="stop-color: var(--light-deep)" stop-opacity="0.2"/>
+          <stop offset="100%" style="stop-color: var(--light-deep)" stop-opacity="0"/>
         </radialGradient>
 
         <!-- Walls -->
@@ -188,6 +188,12 @@
                preserveAspectRatio="xMidYMax slice"/>
       </g>
       <rect x="252" y="58" width="936" height="648" fill="url(#warmOverlay)" clip-path="url(#windowClip)"/>
+
+      <!-- City tint and dusk: only show while a track with a room color is open -->
+      <g clip-path="url(#windowClip)">
+        <rect class="room-tint" x="252" y="58" width="936" height="648"/>
+        <rect class="room-dusk" x="252" y="58" width="936" height="648" fill="#05060F"/>
+      </g>
 
 
       <!-- City lights off (entrance animation only) -->
@@ -340,8 +346,8 @@
       <!-- The lamp's parts move together (see initDepth in app.ts) -->
       <g class="depth-lamp">
       <!-- Lamp floor pool — soft blurred glow on floor -->
-      <ellipse cx="228" cy="760" rx="220" ry="55" fill="#8FA6E6" opacity="0.42" filter="url(#softGlow)"/>
-      <ellipse cx="228" cy="748" rx="100" ry="28" fill="#DCE7FF" opacity="0.38" filter="url(#softGlow)"/>
+      <ellipse cx="228" cy="760" rx="220" ry="55" style="fill: var(--light-mid)" opacity="0.42" filter="url(#softGlow)"/>
+      <ellipse cx="228" cy="748" rx="100" ry="28" style="fill: var(--light-bright)" opacity="0.38" filter="url(#softGlow)"/>
 
       <!-- ── FLOOR LAMP (arc lamp with a fabric shade) ───────────── -->
       <!-- Round base -->
@@ -393,7 +399,7 @@
         <path d="M 198 206 Q 228 199 258 206" stroke="#46507C" stroke-width="3" fill="none" stroke-linecap="round"/>
 
         <!-- Underside: the open bottom of the shade, with the bulb inside -->
-        <ellipse cx="228" cy="290" rx="63" ry="10" fill="#8FA3E0"/>
+        <ellipse cx="228" cy="290" rx="63" ry="10" style="fill: var(--light-mid)"/>
         <ellipse cx="228" cy="290.5" rx="59" ry="8" fill="url(#shadeInside)"/>
         <ellipse cx="228" cy="291" rx="15" ry="6" fill="#FFFFFF"/>
         <ellipse cx="228" cy="290" rx="63" ry="10" fill="none" stroke="#5C6AA6" stroke-width="1.8"/>
@@ -659,6 +665,7 @@
                 <div class="pv-tracks">
                   <div class="pv-track"
                        data-name="University of California, Riverside"
+                       data-room="#FFB71B"
                        data-status="Expected Graduation: Summer 2027">
                     <div class="pv-track-img">
                       <img src="/images/logos/ucr.jpg" alt="University of California, Riverside logo" />
@@ -695,6 +702,7 @@
                   </div>
                   <div class="pv-track"
                        data-name="Antelope Valley College"
+                       data-room="#C4235A"
                        data-status="Graduated: June 2025">
                     <div class="pv-track-img">
                       <img src="/images/logos/avc.jpg" alt="Antelope Valley College logo" />
@@ -726,6 +734,7 @@
                   </div>
                   <div class="pv-track"
                        data-name="The Palmdale Aerospace Academy"
+                       data-room="#2FA84F"
                        data-status="Graduated: June 2022">
                     <div class="pv-track-img">
                       <img src="/images/logos/tpaa.jpg" alt="The Palmdale Aerospace Academy logo" />
@@ -779,6 +788,8 @@
                        data-date (YYYY-MM or YYYY-MM-DD) is used for Latest and Earliest. -->
                   <div class="pv-track"
                        data-name="Song Sortify"
+                       data-room="#1DB954"
+                       data-room-effect="pulse"
                        data-date="2026-03"
                        data-status="March 2026">
                     <div class="pv-track-img" style="background: #1DB954; color: rgba(255,255,255,0.95);">
@@ -834,6 +845,8 @@
 
                   <div class="pv-track"
                        data-name="Donka Phi Pisa"
+                       data-room="#C4002F"
+                       data-room-effect="flicker"
                        data-date="2026-12-06"
                        data-status="December 2026">
                     <!-- Cover: the frat's letters (Delta with donkey ears, Phi, leaning Pi) -->
@@ -888,6 +901,7 @@
 
                   <div class="pv-track"
                        data-name="Flight Price Tracker"
+                       data-room="#2FA8FF"
                        data-date="2026-01"
                        data-status="January 2026">
                     <div class="pv-track-img" style="background: #3498db; color: rgba(255,255,255,0.9);">
@@ -949,6 +963,7 @@
 
                   <div class="pv-track"
                        data-name="Neurogica Time-Series Quantization Evaluation Dashboard"
+                       data-room="#14B894"
                        data-date="2026-08-21"
                        data-status="August 2026">
                     <div class="pv-track-img" style="background: #16a085; color: rgba(255,255,255,0.9);">
@@ -995,6 +1010,7 @@
 
                   <div class="pv-track"
                        data-name="Whipli"
+                       data-room="#3FAFC4"
                        data-date="2026-12-10"
                        data-status="December 2026">
                     <div class="pv-track-img" style="background: #000000;">
@@ -1073,6 +1089,7 @@
 
                   <div class="pv-track"
                        data-name="Discord Trading Bot"
+                       data-room="#6A5CFF"
                        data-date="2026-08-31"
                        data-status="August 2026 — In Progress">
                     <div class="pv-track-img" style="background: #5865F2; color: rgba(255,255,255,0.95);">
@@ -1118,6 +1135,7 @@
 
                   <div class="pv-track"
                        data-name="Highlander OrgQuest"
+                       data-room="#E0B020"
                        data-date="2025-11"
                        data-status="November 2025 — CutieHack">
                     <div class="pv-track-img" style="background: #c9a227; color: rgba(255,255,255,0.95);">
@@ -1182,6 +1200,7 @@
 
                   <div class="pv-track"
                        data-name="EyeSpy"
+                       data-room="#A64FE0"
                        data-date="2026-04"
                        data-status="2026 — CitrusHack">
                     <div class="pv-track-img" style="background: #9b59b6; color: rgba(255,255,255,0.9);">
@@ -1246,6 +1265,7 @@
 
                   <div class="pv-track"
                        data-name="PetPlus"
+                       data-room="#FF8A1F"
                        data-date="2026-02"
                        data-status="February 2026">
                     <div class="pv-track-img" style="background: #e67e22; color: rgba(255,255,255,0.9);">
@@ -1313,6 +1333,7 @@
 
                   <div class="pv-track"
                        data-name="Flappy Bird Python Remake"
+                       data-room="#FF4FA3"
                        data-date="2025-06"
                        data-status="June 2025">
                     <div class="pv-track-img" style="background: #e84393; color: rgba(255,255,255,0.9);">
@@ -1381,6 +1402,8 @@
 
                   <div class="pv-track"
                        data-name="Halloween Trivia Game"
+                       data-room="#FF6A0A"
+                       data-room-effect="dusk"
                        data-date="2024-10"
                        data-status="October 2024">
                     <div class="pv-track-img" style="background: #d35400; color: rgba(255,255,255,0.9);">
@@ -1526,6 +1549,7 @@
 
                   <div class="pv-track"
                        data-name="Neurogica — Tokyo, Japan"
+                       data-room="#4FD1C5"
                        data-status="June 2026 – August 2026">
                     <div class="pv-track-img" style="background: #0d1b2a;">
                       <img src="images/logos/neurogica.jpeg" alt="Neurogica logo" />
@@ -1571,6 +1595,7 @@
 
                   <div class="pv-track"
                        data-name="HexHomes — Riverside, California"
+                       data-room="#FFB31A"
                        data-status="March 2026 – June 2026">
                     <div class="pv-track-img" style="background: #ffffff;">
                       <img class="logo-fit" src="images/logos/hexhomes.png" alt="HexHomes logo" />
@@ -1597,6 +1622,7 @@
 
                   <div class="pv-track"
                        data-name="City of Palmdale — Palmdale, California"
+                       data-room="#1478E0"
                        data-status="October 2021 – December 2021">
                     <div class="pv-track-img" style="background: #ffffff;">
                       <img src="images/logos/cityofpalmdale.svg" alt="City of Palmdale logo" />
@@ -1623,6 +1649,7 @@
 
                   <div class="pv-track"
                        data-name="Target — Palmdale / Riverside, California"
+                       data-room="#E8232C"
                        data-status="October 2022 – April 2026">
                     <div class="pv-track-img" style="background: #ffffff;">
                       <img src="images/logos/target.png" alt="Target logo" />
@@ -1682,6 +1709,7 @@
 
                   <div class="pv-track"
                        data-name="Ascend at UC Riverside"
+                       data-room="#FF5A1F"
                        data-status="Member · October 2026 – Present">
                     <div class="pv-track-img" style="background: #ffffff;">
                       <img src="images/logos/ascend.jpg" alt="Ascend at UC Riverside logo" />
@@ -1715,6 +1743,7 @@
 
                   <div class="pv-track"
                        data-name="ACM at UC Riverside"
+                       data-room="#3F86FF"
                        data-status="Website Development Team">
                     <div class="pv-track-img" style="background: #ffffff;">
                       <img src="images/logos/acm.webp" alt="ACM at UC Riverside logo" />
@@ -1737,6 +1766,7 @@
 
                   <div class="pv-track"
                        data-name="AVC STEM Club"
+                       data-room="#F2F6FF"
                        data-status="Antelope Valley College">
                     <div class="pv-track-img" style="background: #000000;">
                       <img src="images/logos/avcstemclub.jpg" alt="AVC STEM Club logo" />
@@ -1757,6 +1787,7 @@
 
                   <div class="pv-track"
                        data-name="CutieHack — UC Riverside"
+                       data-room="#B04FE0"
                        data-status="12-Hour Hackathon · November 2025">
                     <div class="pv-track-img" style="background: #8e44ad; color: rgba(255,255,255,0.9);">
                       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg>
@@ -1778,6 +1809,7 @@
 
                   <div class="pv-track"
                        data-name="CitrusHack"
+                       data-room="#12C29A"
                        data-status="48-Hour Hackathon · 2026">
                     <div class="pv-track-img" style="background: #16a085; color: rgba(255,255,255,0.9);">
                       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
@@ -1812,6 +1844,7 @@
 
                   <div class="pv-track"
                        data-name="CoScale Agency"
+                       data-room="#FF9A2E"
                        data-status="Past Project">
                     <div class="pv-track-img" style="background: #ffffff;">
                       <img class="logo-fit" src="images/logos/CoScale.PNG" alt="CoScale Agency logo" />
