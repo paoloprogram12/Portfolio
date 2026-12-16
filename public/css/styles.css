@@ -1044,6 +1044,55 @@ html, body {
 }
 
 /* ============================================================
+   ENTRANCE ANIMATION
+   Dark room -> lamp clicks on -> city lights up -> phone slides in.
+   Only runs while <html> has .intro (see the script in <head>). Without
+   it, everything below is already in its final state.
+============================================================ */
+.intro-dark {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro .intro-dark { opacity: 1; }
+
+.intro .lamp-lit         { animation: introLamp 0.45s linear 0.35s both; }
+.intro .intro-room       { animation: introRoom 1.15s ease-out 0.35s both; }
+.intro .intro-city-left  { animation: introCity 0.5s ease-out 0.85s both; }
+.intro .intro-city-right { animation: introCity 0.5s ease-out 1s both; }
+.intro .phone-stage      { animation: introPhone 0.85s cubic-bezier(0.2, 0.85, 0.25, 1) 1.15s both; }
+
+/* Catches like a real bulb: on, off, on */
+@keyframes introLamp {
+  0%   { opacity: 0; }
+  12%  { opacity: 0.75; }
+  26%  { opacity: 0.08; }
+  44%  { opacity: 0.9; }
+  56%  { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+@keyframes introRoom {
+  0%   { opacity: 0.94; }
+  5%   { opacity: 0.66; }
+  10%  { opacity: 0.92; }
+  30%  { opacity: 0.45; }
+  100% { opacity: 0; }
+}
+
+@keyframes introCity {
+  0%   { opacity: 0.94; }
+  25%  { opacity: 0.45; }
+  40%  { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+
+@keyframes introPhone {
+  from { transform: translate(-50%, 102vh); }
+  to   { transform: translate(-50%, 0); }
+}
+
+/* ============================================================
    RESPONSIVE
 ============================================================ */
 @media (max-width: 900px) {
