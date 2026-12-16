@@ -181,9 +181,12 @@
            WINDOW — NIGHT CITY
       ══════════════════════════════════════════════════════ -->
       <!-- ── CITY PHOTO ─────────────────────────────────────────── -->
-      <image href="/images/night-skyline-bright.jpg" xlink:href="/images/night-skyline-bright.jpg"
-             x="252" y="58" width="936" height="648"
-             preserveAspectRatio="xMidYMax slice" clip-path="url(#windowClip)"/>
+      <!-- A little bigger than the window, so its edges never show when it shifts -->
+      <g clip-path="url(#windowClip)">
+        <image class="depth-city" href="/images/night-skyline-bright.jpg" xlink:href="/images/night-skyline-bright.jpg"
+               x="236" y="47" width="968" height="670"
+               preserveAspectRatio="xMidYMax slice"/>
+      </g>
       <rect x="252" y="58" width="936" height="648" fill="url(#warmOverlay)" clip-path="url(#windowClip)"/>
 
 
@@ -334,6 +337,8 @@
       <!-- Wall–floor shadow -->
       <rect y="710" width="1440" height="34" fill="#000" opacity="0.20"/>
 
+      <!-- The lamp's parts move together (see initDepth in app.ts) -->
+      <g class="depth-lamp">
       <!-- Lamp floor pool — soft blurred glow on floor -->
       <ellipse cx="228" cy="760" rx="220" ry="55" fill="#8FA6E6" opacity="0.42" filter="url(#softGlow)"/>
       <ellipse cx="228" cy="748" rx="100" ry="28" fill="#DCE7FF" opacity="0.38" filter="url(#softGlow)"/>
@@ -360,12 +365,13 @@
       <path d="M 198 206 Q 228 199 258 206 L 291 290 Q 228 280 165 290 Z" fill="#4A5482"/>
       <path d="M 198 206 Q 228 199 258 206 L 291 290 Q 228 280 165 290 Z" fill="url(#shadeSides)"/>
       <ellipse cx="228" cy="290" rx="63" ry="10" fill="#2B3150" stroke="#5C6AA6" stroke-width="1.8"/>
+      </g>
 
       <!-- Room lights off (entrance animation only) -->
       <rect class="intro-dark intro-room" width="1440" height="900" fill="#05060F"/>
 
       <!-- Shade, switched on: everything that only shows when the lamp is lit -->
-      <g class="lamp-lit">
+      <g class="lamp-lit depth-lamp">
         <!-- Light beam -->
         <path d="M 168 294 L 44 735 L 412 735 L 288 294 Z" fill="url(#lampBeam)" filter="url(#coneBlur)"/>
 
@@ -400,7 +406,7 @@
       <ellipse cx="720" cy="752" rx="192" ry="20" fill="url(#phoneShadow)" opacity="0.52"/>
 
       <!-- Lamp click area: invisible, a bit bigger than the lamp, above everything -->
-      <g class="lamp-button" id="lampButton" role="button" tabindex="0" aria-label="Flicker the lamp">
+      <g class="lamp-button depth-lamp" id="lampButton" role="button" tabindex="0" aria-label="Flicker the lamp">
         <path d="M 78 732 L 78 196 C 78 66 228 58 228 178" fill="none" stroke="transparent" stroke-width="34" stroke-linecap="round"/>
         <ellipse cx="78" cy="748" rx="66" ry="18" fill="transparent"/>
         <path class="lamp-focus" d="M 190 182 L 266 182 L 304 304 L 152 304 Z" fill="transparent"/>
