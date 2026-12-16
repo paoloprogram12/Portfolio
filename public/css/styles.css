@@ -866,7 +866,7 @@ html, body {
 }
 
 .td-link-pending {
-  color: rgba(30,24,16,0.35);
+  color: rgba(30,24,16,0.6);
   font-style: italic;
 }
 
