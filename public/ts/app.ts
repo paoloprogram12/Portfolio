@@ -10,6 +10,7 @@ class LandingScene {
     this.initIntro();
     this.initLamp();
     this.initTrackCounts();
+    this.initProjectSort();
     this.initCopyButtons();
     this.initResumePicker();
     this.initViewTransitions();
@@ -264,8 +265,9 @@ class LandingScene {
     };
 
     document.querySelectorAll<HTMLElement>('.pv-tracks').forEach((container) => {
-      tracksIn(container).forEach((track, index) => {
-        track.addEventListener('click', () => openPlaylist(container, index));
+      tracksIn(container).forEach((track) => {
+        // Looked up on click, since sorting can change the order.
+        track.addEventListener('click', () => openPlaylist(container, tracksIn(container).indexOf(track)));
       });
     });
 
@@ -395,6 +397,58 @@ class LandingScene {
       if (tileCount) tileCount.textContent = label;
       if (viewCount) viewCount.textContent = label;
     });
+  }
+
+  // ── PROJECT SORT ────────────────────────────────────────────
+  // Reorders the tracks on the page itself, so track numbers, the play button
+  // and next/previous all follow the chosen order.
+  private initProjectSort(): void {
+    const button = document.getElementById('projectsSortBtn');
+    const label = document.getElementById('projectsSortLabel');
+    const list = document.querySelector<HTMLElement>('#projectsView .pv-tracks');
+    if (!button || !label || !list) return;
+
+    const byRelevance = Array.from(list.querySelectorAll<HTMLElement>(':scope > .pv-track'));
+    const date = (track: HTMLElement) => track.dataset.date ?? '';
+    const orders = [
+      { name: 'Relevance', tracks: byRelevance },
+      { name: 'Latest', tracks: [...byRelevance].sort((a, b) => date(b).localeCompare(date(a))) },
+      { name: 'Earliest', tracks: [...byRelevance].sort((a, b) => date(a).localeCompare(date(b))) },
+    ];
+    let current = 0;
+
+    const describe = () => {
+      const next = orders[(current + 1) % orders.length].name;
+      label.textContent = orders[current].name;
+      button.setAttribute('aria-label', `Sorted by ${orders[current].name}. Switch to ${next}`);
+    };
+
+    button.addEventListener('click', () => {
+      const before = new Map(byRelevance.map((track) => [track, track.getBoundingClientRect().top]));
+      current = (current + 1) % orders.length;
+      describe();
+
+      orders[current].tracks.forEach((track, index) => {
+        list.append(track);
+        const number = track.querySelector('.pv-track-num');
+        if (number) number.textContent = String(index + 1);
+      });
+      list.parentElement?.scrollTo({ top: 0 });
+
+      // Slide each track from where it was to its new place.
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      byRelevance.forEach((track) => {
+        const moved = (before.get(track) ?? 0) - track.getBoundingClientRect().top;
+        if (moved) {
+          track.animate(
+            [{ transform: `translateY(${moved}px)` }, { transform: 'none' }],
+            { duration: 320, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+          );
+        }
+      });
+    });
+
+    describe();
   }
 
   // ── COPY BUTTONS ────────────────────────────────────────────
