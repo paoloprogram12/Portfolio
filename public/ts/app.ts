@@ -9,6 +9,7 @@ class LandingScene {
     this.initStatusBar();
     this.initIntro();
     this.initLamp();
+    this.initDepth();
     this.initTrackCounts();
     this.initProjectSort();
     this.initCopyButtons();
@@ -377,6 +378,93 @@ class LandingScene {
         scene.classList.remove('lamp-flicker');
       }
     });
+  }
+
+  // ── MOUSE DEPTH ─────────────────────────────────────────────
+  // Things shift a little as the mouse moves. Near things (phone, lamp) go
+  // against the mouse and the far city goes with it, while the walls stay put.
+  // Off on touch screens, phones and reduced motion.
+  private initDepth(): void {
+    const scene = document.getElementById('scene');
+    const phone = document.querySelector<HTMLElement>('.phone');
+    const city = document.querySelector<SVGElement>('.depth-city');
+    const lamp = document.querySelectorAll<SVGElement>('.depth-lamp');
+    if (!scene || !phone || !city) return;
+
+    const allowed = window.matchMedia(
+      '(min-width: 601px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+    );
+
+    // Furthest each layer moves from its resting place: [sideways, up/down]
+    const CITY = [7, 3];
+    const LAMP = [-5, -2];
+    const PHONE = [-6, -3];
+    const EASE_MS = 140;
+
+    // Mouse position from the middle of the window, -1 to 1
+    let targetX = 0;
+    let targetY = 0;
+    let x = 0;
+    let y = 0;
+    let frame = 0;
+    let lastTime = 0;
+
+    const draw = () => {
+      const move = ([dx, dy]: number[]) => `translate(${(x * dx).toFixed(2)} ${(y * dy).toFixed(2)})`;
+      city.setAttribute('transform', move(CITY));
+      lamp.forEach((part) => part.setAttribute('transform', move(LAMP)));
+
+      // Whole screen pixels only, so the text stays sharp
+      const ratio = window.devicePixelRatio || 1;
+      const snap = (value: number) => Math.round(value * ratio) / ratio;
+      phone.style.transform = `translate(${snap(x * PHONE[0])}px, ${snap(y * PHONE[1])}px)`;
+    };
+
+    const step = (time: number) => {
+      const elapsed = lastTime ? Math.min(time - lastTime, 50) : 16;
+      lastTime = time;
+      const amount = 1 - Math.exp(-elapsed / EASE_MS);
+      x += (targetX - x) * amount;
+      y += (targetY - y) * amount;
+
+      const settled = Math.abs(targetX - x) < 0.002 && Math.abs(targetY - y) < 0.002;
+      if (settled) {
+        x = targetX;
+        y = targetY;
+      }
+      draw();
+      frame = settled ? 0 : requestAnimationFrame(step);
+    };
+
+    const aim = (nextX: number, nextY: number) => {
+      targetX = nextX;
+      targetY = nextY;
+      if (frame) return;
+      lastTime = 0;
+      frame = requestAnimationFrame(step);
+    };
+
+    window.addEventListener('pointermove', (event) => {
+      if (!allowed.matches || event.pointerType !== 'mouse') return;
+      aim((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
+    }, { passive: true });
+
+    // Drift back to the middle when the mouse leaves the page
+    document.documentElement.addEventListener('mouseleave', () => {
+      if (allowed.matches) aim(0, 0);
+    });
+
+    const update = () => {
+      scene.classList.toggle('has-depth', allowed.matches);
+      if (allowed.matches) return;
+      cancelAnimationFrame(frame);
+      frame = targetX = targetY = x = y = 0;
+      city.removeAttribute('transform');
+      lamp.forEach((part) => part.removeAttribute('transform'));
+      phone.style.transform = '';
+    };
+    allowed.addEventListener('change', update);
+    update();
   }
 
   // ── TRACK COUNTS ────────────────────────────────────────────

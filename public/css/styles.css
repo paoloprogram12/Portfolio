@@ -1310,6 +1310,15 @@ html, body {
 }
 
 /* ============================================================
+   MOUSE DEPTH
+   app.ts adds .has-depth when the visitor has a mouse. Its own layer keeps
+   the phone cheap to move.
+============================================================ */
+.has-depth .phone {
+  will-change: transform;
+}
+
+/* ============================================================
    RESPONSIVE
 ============================================================ */
 @media (max-width: 900px) {
