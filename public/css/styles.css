@@ -325,6 +325,14 @@ html, body {
   margin-bottom: 3%;
 }
 
+/* The home screen doesn't scroll, so on shorter windows the photo gives up
+   height to keep the buttons and icons below it in view. */
+@media (min-width: 601px) {
+  .splash-avatar {
+    height: clamp(110px, min(32vw, 95vh - 17vw - 230px), 380px);
+  }
+}
+
 .splash-name {
   font-size: clamp(18px, 3vw, 38px);
   font-weight: 700;
@@ -1019,6 +1027,29 @@ html, body {
   50%       { transform: scaleY(0.2); }
 }
 
+
+.splash-resumes {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.splash-resume-link {
+  flex: 1;
+  padding: 10px 0;
+  border: 1px solid rgba(30,24,16,0.28);
+  border-radius: 12px;
+  color: #1A1610;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.splash-resume-link:hover {
+  background: rgba(30,24,16,0.07);
+}
 
 .splash-socials {
   display: flex;
