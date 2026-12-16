@@ -7,6 +7,7 @@
       this.initDynamicIsland();
       this.initStatusBar();
       this.initIntro();
+      this.initLamp();
       this.initTrackCounts();
       this.initCopyButtons();
       this.initViewTransitions();
@@ -311,6 +312,26 @@
       document.getElementById("phoneStage")?.addEventListener("animationend", (event) => {
         if (event.animationName === "introPhone")
           finish();
+      });
+    }
+    // ── CLICKABLE LAMP ──────────────────────────────────────────
+    initLamp() {
+      const button = document.getElementById("lampButton");
+      const scene = document.getElementById("scene");
+      if (!button || !scene)
+        return;
+      const flicker = () => scene.classList.add("lamp-flicker");
+      button.addEventListener("click", flicker);
+      button.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ")
+          return;
+        event.preventDefault();
+        flicker();
+      });
+      scene.addEventListener("animationend", (event) => {
+        if (event.animationName === "lampFlicker" || event.animationName === "lampDim") {
+          scene.classList.remove("lamp-flicker");
+        }
       });
     }
     // ── TRACK COUNTS ────────────────────────────────────────────

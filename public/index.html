@@ -398,6 +398,13 @@
 
       <!-- Phone shadow -->
       <ellipse cx="720" cy="752" rx="192" ry="20" fill="url(#phoneShadow)" opacity="0.52"/>
+
+      <!-- Lamp click area: invisible, a bit bigger than the lamp, above everything -->
+      <g class="lamp-button" id="lampButton" role="button" tabindex="0" aria-label="Flicker the lamp">
+        <path d="M 78 732 L 78 196 C 78 66 228 58 228 178" fill="none" stroke="transparent" stroke-width="34" stroke-linecap="round"/>
+        <ellipse cx="78" cy="748" rx="66" ry="18" fill="transparent"/>
+        <path class="lamp-focus" d="M 190 182 L 266 182 L 304 304 L 152 304 Z" fill="transparent"/>
+      </g>
     </svg>
 
 

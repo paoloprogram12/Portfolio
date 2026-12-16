@@ -8,6 +8,7 @@ class LandingScene {
     this.initDynamicIsland();
     this.initStatusBar();
     this.initIntro();
+    this.initLamp();
     this.initTrackCounts();
     this.initCopyButtons();
     this.initViewTransitions();
@@ -349,6 +350,29 @@ class LandingScene {
     // The phone is the last thing to move.
     document.getElementById('phoneStage')?.addEventListener('animationend', (event) => {
       if (event.animationName === 'introPhone') finish();
+    });
+  }
+
+  // ── CLICKABLE LAMP ──────────────────────────────────────────
+  private initLamp(): void {
+    const button = document.getElementById('lampButton');
+    const scene = document.getElementById('scene');
+    if (!button || !scene) return;
+
+    // Clicks during a flicker are ignored, so it can't be made to strobe.
+    const flicker = () => scene.classList.add('lamp-flicker');
+
+    button.addEventListener('click', flicker);
+    button.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      flicker();
+    });
+
+    scene.addEventListener('animationend', (event) => {
+      if (event.animationName === 'lampFlicker' || event.animationName === 'lampDim') {
+        scene.classList.remove('lamp-flicker');
+      }
     });
   }
 
