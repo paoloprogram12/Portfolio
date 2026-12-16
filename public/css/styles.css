@@ -329,7 +329,7 @@ html, body {
    height to keep the buttons and icons below it in view. */
 @media (min-width: 601px) {
   .splash-avatar {
-    height: clamp(110px, min(32vw, 95vh - 17vw - 230px), 380px);
+    height: clamp(110px, min(32vw, 95vh - 17vw - 182px), 380px);
   }
 }
 
@@ -1028,27 +1028,83 @@ html, body {
 }
 
 
-.splash-resumes {
+.splash-resume {
+  position: relative;
   display: flex;
-  gap: 10px;
-  width: 100%;
 }
 
-.splash-resume-link {
-  flex: 1;
-  padding: 10px 0;
-  border: 1px solid rgba(30,24,16,0.28);
-  border-radius: 12px;
+.splash-resume button {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.splash-resume button[aria-expanded="true"] {
+  color: rgba(30,24,16,0.85);
+}
+
+/* Opens upward, since there is little room below the icons */
+.resume-menu {
+  position: absolute;
+  right: -14px;
+  bottom: calc(100% + 14px);
+  z-index: 5;
+  width: max-content;
+  padding: 12px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(30,24,16,0.10), 0 16px 40px rgba(30,24,16,0.38);
+  animation: resumeMenuIn 0.16s ease-out;
+}
+
+.resume-menu[hidden] {
+  display: none;
+}
+
+.resume-menu::after {
+  content: '';
+  position: absolute;
+  right: 20px;
+  bottom: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #FFFFFF;
+  transform: rotate(45deg);
+}
+
+.resume-menu-title {
+  padding: 0 10px 8px;
+  color: rgba(30,24,16,0.6);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.resume-menu-link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 10px;
+  border-radius: 9px;
   color: #1A1610;
-  font-size: clamp(12px, 1vw, 14px);
+  font-size: 14px;
   font-weight: 600;
-  text-align: center;
   text-decoration: none;
-  transition: background 0.2s ease;
 }
 
-.splash-resume-link:hover {
-  background: rgba(30,24,16,0.07);
+.resume-menu-link:hover,
+.resume-menu-link:focus-visible {
+  background: rgba(30,24,16,0.08);
+  outline: none;
+}
+
+@keyframes resumeMenuIn {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-menu { animation: none; }
 }
 
 .splash-socials {

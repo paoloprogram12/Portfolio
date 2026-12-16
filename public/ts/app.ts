@@ -11,6 +11,7 @@ class LandingScene {
     this.initLamp();
     this.initTrackCounts();
     this.initCopyButtons();
+    this.initResumePicker();
     this.initViewTransitions();
   }
 
@@ -417,6 +418,34 @@ class LandingScene {
         button.textContent = label;
         button.disabled = false;
       }, 2000);
+    });
+  }
+
+  // ── RESUME PICKER ───────────────────────────────────────────
+  private initResumePicker(): void {
+    const picker = document.getElementById('resumePicker');
+    const button = document.getElementById('resumeButton');
+    const menu = document.getElementById('resumeMenu');
+    if (!picker || !button || !menu) return;
+
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+    };
+
+    button.addEventListener('click', () => setOpen(menu.hidden));
+
+    // Close after choosing, on a click anywhere else, or with Escape.
+    menu.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) setOpen(false);
+    });
+    document.addEventListener('click', (event) => {
+      if (!picker.contains(event.target as Node)) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || menu.hidden) return;
+      setOpen(false);
+      button.focus();
     });
   }
 
