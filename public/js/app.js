@@ -10,6 +10,7 @@
       this.initLamp();
       this.initTrackCounts();
       this.initCopyButtons();
+      this.initResumePicker();
       this.initViewTransitions();
     }
     // ── PHONE TAP ───────────────────────────────────────────────
@@ -374,6 +375,33 @@
           button.textContent = label;
           button.disabled = false;
         }, 2e3);
+      });
+    }
+    // ── RESUME PICKER ───────────────────────────────────────────
+    initResumePicker() {
+      const picker = document.getElementById("resumePicker");
+      const button = document.getElementById("resumeButton");
+      const menu = document.getElementById("resumeMenu");
+      if (!picker || !button || !menu)
+        return;
+      const setOpen = (open) => {
+        menu.hidden = !open;
+        button.setAttribute("aria-expanded", String(open));
+      };
+      button.addEventListener("click", () => setOpen(menu.hidden));
+      menu.addEventListener("click", (event) => {
+        if (event.target.closest("a"))
+          setOpen(false);
+      });
+      document.addEventListener("click", (event) => {
+        if (!picker.contains(event.target))
+          setOpen(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || menu.hidden)
+          return;
+        setOpen(false);
+        button.focus();
       });
     }
     // ── STATUS BAR ──────────────────────────────────────────────

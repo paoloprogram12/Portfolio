@@ -484,10 +484,6 @@
                     </div>
                     <svg class="splash-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
                   </button>
-                  <div class="splash-resumes">
-                    <a class="splash-resume-link" href="/resumes/paolo-salazar-resume-swe.pdf" target="_blank" rel="noopener">SWE resume</a>
-                    <a class="splash-resume-link" href="/resumes/paolo-salazar-resume-pm.pdf" target="_blank" rel="noopener">PM resume</a>
-                  </div>
                   <a class="splash-skip" href="/standard">view standard site</a>
                   <div class="splash-socials">
                     <!-- LinkedIn -->
@@ -508,6 +504,19 @@
                         <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
                       </svg>
                     </a>
+                    <!-- Resume: asks which one to open -->
+                    <div class="splash-resume" id="resumePicker">
+                      <button class="splash-social-link" id="resumeButton" type="button" aria-label="Resume" aria-expanded="false" aria-controls="resumeMenu">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                        </svg>
+                      </button>
+                      <div class="resume-menu" id="resumeMenu" hidden>
+                        <p class="resume-menu-title">Which resume?</p>
+                        <a class="resume-menu-link" href="/resumes/paolo-salazar-resume-swe.pdf" target="_blank" rel="noopener">Software (SWE)</a>
+                        <a class="resume-menu-link" href="/resumes/paolo-salazar-resume-pm.pdf" target="_blank" rel="noopener">Product / Project (PM)</a>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
