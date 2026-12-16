@@ -7,6 +7,8 @@ class LandingScene {
     this.initPhoneInteraction();
     this.initDynamicIsland();
     this.initStatusBar();
+    this.initIntro();
+    this.initLamp();
     this.initTrackCounts();
     this.initCopyButtons();
     this.initViewTransitions();
@@ -324,6 +326,53 @@ class LandingScene {
     projectsPlayBtn?.addEventListener('click', () => {
       openPlaylist(projectsTracksEl, 0);
       requestAnimationFrame(() => startPlayback());
+    });
+  }
+
+  // ── ENTRANCE ANIMATION ──────────────────────────────────────
+  // The animation itself is CSS, switched on by .intro on <html>. Removing the
+  // class jumps straight to the finished room, so that is also how skipping works.
+  private initIntro(): void {
+    const root = document.documentElement;
+    if (!root.classList.contains('intro')) return;
+
+    const finish = () => {
+      root.classList.remove('intro');
+      window.removeEventListener('pointerdown', finish);
+      window.removeEventListener('keydown', finish);
+      window.removeEventListener('wheel', finish);
+    };
+
+    window.addEventListener('pointerdown', finish);
+    window.addEventListener('keydown', finish);
+    window.addEventListener('wheel', finish, { passive: true });
+
+    // The phone is the last thing to move.
+    document.getElementById('phoneStage')?.addEventListener('animationend', (event) => {
+      if (event.animationName === 'introPhone') finish();
+    });
+  }
+
+  // ── CLICKABLE LAMP ──────────────────────────────────────────
+  private initLamp(): void {
+    const button = document.getElementById('lampButton');
+    const scene = document.getElementById('scene');
+    if (!button || !scene) return;
+
+    // Clicks during a flicker are ignored, so it can't be made to strobe.
+    const flicker = () => scene.classList.add('lamp-flicker');
+
+    button.addEventListener('click', flicker);
+    button.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      flicker();
+    });
+
+    scene.addEventListener('animationend', (event) => {
+      if (event.animationName === 'lampFlicker' || event.animationName === 'lampDim') {
+        scene.classList.remove('lamp-flicker');
+      }
     });
   }
 
