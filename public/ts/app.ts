@@ -181,6 +181,16 @@ class LandingScene {
 
     const updatePlayIcon = () => {
       if (trackPlayIcon) trackPlayIcon.innerHTML = isPlaying ? pauseIconPath : playIconPath;
+      trackPlayBtn?.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
+    };
+
+    const showDetails = () => {
+      isPlaying = true;
+      updatePlayIcon();
+      if (trackBody) {
+        trackBody.style.maxHeight = 'none';
+        trackBody.classList.add('td-visible');
+      }
     };
 
     const loadTrack = (index: number) => {
@@ -202,12 +212,11 @@ class LandingScene {
       const template = track.querySelector('template');
       if (trackBody && template) {
         trackBody.replaceChildren(template.content.cloneNode(true));
-        trackBody.classList.remove('td-visible');
-        trackBody.style.maxHeight = '0px';
       }
 
-      isPlaying = false;
-      updatePlayIcon();
+      // Tracks "play" as soon as they open, so the details are there without
+      // an extra click. The cover stays in view; scroll down to read on.
+      showDetails();
       if (trackScroll) trackScroll.scrollTop = 0;
     };
 
@@ -223,15 +232,9 @@ class LandingScene {
     };
 
     const startPlayback = () => {
-      isPlaying = true;
-      updatePlayIcon();
-      if (trackBody) {
-        // Set the final height instantly so the scroll container has the
-        // right scrollable range before we scroll into it; the fade itself
-        // is handled purely by the opacity transition below.
-        trackBody.style.maxHeight = `${trackBody.scrollHeight}px`;
-        trackBody.classList.add('td-visible');
-      }
+      // Show the details first so the scroll container has its full height
+      // before we scroll into it.
+      showDetails();
       if (trackScroll && trackHero) {
         trackScroll.scrollTo({ top: trackHero.offsetHeight, behavior: 'smooth' });
       }
@@ -243,7 +246,8 @@ class LandingScene {
       trackBody?.classList.remove('td-visible');
       trackScroll?.scrollTo({ top: 0, behavior: 'smooth' });
       window.setTimeout(() => {
-        if (trackBody) trackBody.style.maxHeight = '0px';
+        // Skip if another track started (or play was pressed) during the fade.
+        if (trackBody && !isPlaying) trackBody.style.maxHeight = '0px';
       }, 350);
     };
 

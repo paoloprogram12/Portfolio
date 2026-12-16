@@ -615,6 +615,14 @@ html, body {
   scrollbar-color: rgba(30,24,16,0.18) transparent;
 }
 
+/* On desktop the phone runs past the bottom of the window (5vh + 118vh),
+   so leave that much room, or the last lines can never be scrolled into view. */
+@media (min-width: 601px) {
+  .pv-scroll {
+    padding-bottom: calc(23vh + 40px);
+  }
+}
+
 .pv-scroll::-webkit-scrollbar { width: 3px; }
 .pv-scroll::-webkit-scrollbar-track { background: transparent; }
 .pv-scroll::-webkit-scrollbar-thumb { background: rgba(30,24,16,0.18); border-radius: 99px; }
