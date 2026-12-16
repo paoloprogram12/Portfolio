@@ -694,6 +694,29 @@ html, body {
   flex-shrink: 0;
 }
 
+.pv-sort-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 14px;
+  padding: 9px 2px;
+  border: none;
+  background: none;
+  color: rgba(30,24,16,0.7);
+  font: inherit;
+  font-size: clamp(12px, 1.1vw, 14px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.pv-sort-btn:hover { color: #1A1610; }
+
+.pv-sort-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
 .pv-play-btn {
   width: clamp(42px, 5.5vw, 64px);
   height: clamp(42px, 5.5vw, 64px);
