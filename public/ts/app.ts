@@ -8,6 +8,7 @@ class LandingScene {
     this.initDynamicIsland();
     this.initStatusBar();
     this.initTrackCounts();
+    this.initCopyButtons();
     this.initViewTransitions();
   }
 
@@ -339,6 +340,30 @@ class LandingScene {
       const viewCount = view.querySelector('.pv-subtitle');
       if (tileCount) tileCount.textContent = label;
       if (viewCount) viewCount.textContent = label;
+    });
+  }
+
+  // ── COPY BUTTONS ────────────────────────────────────────────
+  // Track details are cloned in each time a track opens, so listen on the
+  // document instead of on each button. Copies whatever is in data-copy.
+  private initCopyButtons(): void {
+    document.addEventListener('click', async (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-copy]');
+      if (!button || button.disabled) return;
+
+      const label = button.textContent;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = "Couldn't copy";
+      }
+
+      button.disabled = true;
+      window.setTimeout(() => {
+        button.textContent = label;
+        button.disabled = false;
+      }, 2000);
     });
   }
 
