@@ -743,6 +743,13 @@ html, body {
   object-fit: cover;
 }
 
+/* For logos that aren't square: show the whole logo instead of cropping it. */
+.pv-cover img.logo-fit,
+.pv-track-img img.logo-fit {
+  object-fit: contain;
+  padding: 7%;
+}
+
 .pv-track-monogram {
   font-size: clamp(14px, 1.8vw, 20px);
   font-weight: 800;
