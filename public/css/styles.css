@@ -193,6 +193,8 @@ html, body {
 /* ============================================================
    STATUS BAR
 ============================================================ */
+/* Text and icons scale with the phone's width, so they never slide
+   under the dynamic island on narrower windows. */
 .status-bar {
   position: absolute;
   top: 0;
@@ -213,7 +215,7 @@ html, body {
 }
 
 .status-time {
-  font-size: clamp(13px, 1.9vw, 22px);
+  font-size: min(calc(var(--phone-w) * 0.04), 22px);
   font-weight: 600;
   letter-spacing: -0.01em;
   text-align: center;
@@ -223,12 +225,12 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: min(calc(var(--phone-w) * 0.014), 8px);
   grid-column: 3;
 }
 
 .status-icon {
-  width: clamp(16px, 1.9vw, 24px);
+  width: min(calc(var(--phone-w) * 0.043), 24px);
   height: auto;
   color: rgba(30,24,16,0.85);
 }
@@ -240,13 +242,13 @@ html, body {
 }
 
 .status-battery svg {
-  width: clamp(26px, 2.8vw, 36px);
+  width: min(calc(var(--phone-w) * 0.064), 36px);
   height: auto;
   color: rgba(30,24,16,0.85);
 }
 
 .status-battery-pct {
-  font-size: clamp(11px, 1.3vw, 16px);
+  font-size: min(calc(var(--phone-w) * 0.029), 16px);
   font-weight: 500;
   color: rgba(30,24,16,0.85);
 }
